@@ -1,0 +1,2599 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>设计侧 Skill 美学与体验准入准出标准</title>
+<style>
+  :root {
+    --bg:    #0e1117;
+    --bg2:   #161b22;
+    --bg3:   #1c2230;
+    --bg4:   #212836;
+    --border:        #2a3348;
+    --border-accent: #3d4f6a;
+    --text:     #c9d1d9;
+    --text-dim: #6e7f96;
+    --text-muted: #3d4f6a;
+    --blue:   #58a6ff;
+    --blue-dim: #1c3a5c;
+    --green:  #3fb950;
+    --green-dim: #1a3828;
+    --red:    #f85149;
+    --red-dim: #3d1a1a;
+    --orange: #e3843c;
+    --orange-dim: #3d2a10;
+    --purple: #bc8cff;
+    --purple-dim: #2d1f4a;
+    --cyan:   #39d0d8;
+    --cyan-dim: #0d2a2e;
+    --yellow: #f0c040;
+    --yellow-dim: #2e2510;
+    --teal:   #26a69a;
+    --teal-dim: #0d2824;
+    --pink:   #ec4899;
+    --pink-dim: #3b1229;
+    --mono: 'SF Mono', 'Fira Code', 'JetBrains Mono', monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 13px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* ═══ HEADER ═══ */
+  .page-header {
+    padding: 36px 48px 32px;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(135deg, #0e1117 0%, #0d1a2e 50%, #140e1e 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .page-header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -80px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(88,166,255,.05) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .page-header::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: 30%;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(188,140,255,.04) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .header-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .header-badge-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .header-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-family: var(--mono);
+    letter-spacing: .3px;
+  }
+  .badge-design {
+    background: var(--purple-dim);
+    border: 1px solid rgba(188,140,255,.3);
+    color: var(--purple);
+  }
+  .badge-platform {
+    background: var(--blue-dim);
+    border: 1px solid rgba(88,166,255,.3);
+    color: var(--blue);
+  }
+  .badge-version {
+    background: var(--bg3);
+    border: 1px solid var(--border-accent);
+    color: var(--text-dim);
+  }
+
+  .page-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -.6px;
+    line-height: 1.2;
+    margin-bottom: 10px;
+  }
+  .page-title .accent-blue { color: var(--blue); }
+  .page-title .accent-purple { color: var(--purple); }
+
+  .page-subtitle {
+    font-size: 13px;
+    color: var(--text-dim);
+    max-width: 680px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+
+  .header-meta {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+  }
+  .meta-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+  .meta-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--purple);
+    flex-shrink: 0;
+  }
+
+  /* ═══ SCOPE CARDS (右上角) ═══ */
+  .scope-cards {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .scope-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    text-align: center;
+    min-width: 72px;
+  }
+  .scope-num {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--purple);
+    font-family: var(--mono);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .scope-label {
+    font-size: 10px;
+    color: var(--text-dim);
+    line-height: 1.3;
+  }
+
+  /* ═══ NAV TABS ═══ */
+  .nav-tabs {
+    display: flex;
+    gap: 0;
+    padding: 0 48px;
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+  }
+  .nav-tab {
+    padding: 12px 18px;
+    font-size: 12px;
+    color: var(--text-dim);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: color .15s, border-color .15s;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .nav-tab:hover { color: var(--text); }
+  .nav-tab.active {
+    color: var(--purple);
+    border-bottom-color: var(--purple);
+  }
+  .tab-num {
+    background: var(--purple-dim);
+    color: var(--purple);
+    border-radius: 10px;
+    font-size: 10px;
+    padding: 1px 6px;
+    font-family: var(--mono);
+  }
+
+  /* ═══ MAIN CONTENT ═══ */
+  .main-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 36px 48px;
+  }
+
+  /* ═══ SECTION ═══ */
+  section.tab-section { display: none; }
+  section.tab-section.active { display: block; }
+
+  .section-icon-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+  .section-icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -.3px;
+  }
+  .section-desc {
+    font-size: 12px;
+    color: var(--text-dim);
+    line-height: 1.7;
+    max-width: 760px;
+    margin-bottom: 28px;
+    padding-left: 48px;
+  }
+
+  .map-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .map-title-dot {
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: var(--purple);
+  }
+
+  hr.divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 28px 0;
+  }
+
+  .note-box {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 12px;
+    color: var(--text-dim);
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+  .note-box strong { color: var(--text); }
+
+  /* ═══ OVERVIEW — 框架概览 ═══ */
+  .framework-flow {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    margin-bottom: 28px;
+    overflow-x: auto;
+  }
+  .ff-phase {
+    flex: 1;
+    min-width: 160px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+  }
+  .ff-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 6px;
+    color: var(--text-muted);
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .ff-phase-header {
+    padding: 10px 14px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+    font-family: var(--mono);
+    border-bottom: 1px solid var(--border);
+  }
+  .ff-phase-body {
+    padding: 12px 14px;
+    background: var(--bg2);
+    height: 100%;
+  }
+  .ff-phase-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+  .ff-phase-desc {
+    font-size: 11px;
+    color: var(--text-dim);
+    line-height: 1.6;
+  }
+  .ff-items {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .ff-item {
+    font-size: 11px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--text-dim);
+  }
+  .ff-item-dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* phase colors */
+  .phase-pre .ff-phase-header { background: rgba(188,140,255,.07); color: var(--purple); border-bottom-color: rgba(188,140,255,.2); }
+  .phase-pre { border-color: rgba(188,140,255,.25); }
+  .phase-build .ff-phase-header { background: rgba(88,166,255,.07); color: var(--blue); border-bottom-color: rgba(88,166,255,.2); }
+  .phase-build { border-color: rgba(88,166,255,.25); }
+  .phase-eval .ff-phase-header { background: rgba(227,132,60,.07); color: var(--orange); border-bottom-color: rgba(227,132,60,.2); }
+  .phase-eval { border-color: rgba(227,132,60,.25); }
+  .phase-release .ff-phase-header { background: rgba(63,185,80,.07); color: var(--green); border-bottom-color: rgba(63,185,80,.2); }
+  .phase-release { border-color: rgba(63,185,80,.25); }
+
+  /* role split */
+  .role-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .role-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .role-card-header {
+    padding: 10px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .role-card-body {
+    padding: 14px 16px;
+    background: var(--bg2);
+  }
+  .role-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+  .role-item:last-child { border-bottom: none; }
+  .role-item strong { color: var(--text); }
+  .role-badge {
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 10px;
+    font-family: var(--mono);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .rb-design { background: var(--purple-dim); color: var(--purple); border: 1px solid rgba(188,140,255,.25); }
+  .rb-eng   { background: var(--blue-dim);   color: var(--blue);   border: 1px solid rgba(88,166,255,.25); }
+  .rb-joint { background: var(--orange-dim); color: var(--orange); border: 1px solid rgba(227,132,60,.25); }
+
+  /* direction grid */
+  .direction-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+  .dir-card {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 12px;
+    background: var(--bg2);
+    text-align: center;
+  }
+  .dir-icon { font-size: 24px; margin-bottom: 8px; }
+  .dir-name { font-size: 12px; font-weight: 600; color: #fff; margin-bottom: 4px; }
+  .dir-id   { font-size: 10px; color: var(--text-muted); font-family: var(--mono); margin-bottom: 6px; }
+  .dir-skills {
+    font-size: 10px;
+    color: var(--text-dim);
+    background: var(--bg3);
+    border-radius: 4px;
+    padding: 3px 6px;
+    display: inline-block;
+  }
+  .dir-card.dir-ui     { border-color: rgba(88,166,255,.3); }
+  .dir-card.dir-img    { border-color: rgba(63,185,80,.3); }
+  .dir-card.dir-vid    { border-color: rgba(227,132,60,.3); }
+  .dir-card.dir-doc    { border-color: rgba(57,208,216,.3); }
+  .dir-card.dir-eval   { border-color: rgba(188,140,255,.3); }
+
+  /* principle row */
+  .principle-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .principle-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .principle-num {
+    font-size: 11px;
+    font-family: var(--mono);
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+  .principle-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+  .principle-body {
+    font-size: 11px;
+    color: var(--text-dim);
+    line-height: 1.6;
+  }
+
+  /* ═══ ADMISSION — 准入规范 ═══ */
+  .admission-intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .adm-stat {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .adm-stat-num {
+    font-size: 26px;
+    font-weight: 700;
+    font-family: var(--mono);
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .adm-stat-info { flex: 1; }
+  .adm-stat-label { font-size: 12px; font-weight: 600; color: #fff; margin-bottom: 2px; }
+  .adm-stat-desc  { font-size: 11px; color: var(--text-dim); }
+
+  /* universal checklist */
+  .universal-checklist {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+  .ucl-header {
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg3);
+  }
+  .ucl-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .ucl-subtitle {
+    font-size: 11px;
+    color: var(--text-dim);
+  }
+  .ucl-body { padding: 4px 0; }
+  .ucl-group {
+    border-bottom: 1px solid var(--border);
+    padding: 10px 16px;
+  }
+  .ucl-group:last-child { border-bottom: none; }
+  .ucl-group-name {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    font-family: var(--mono);
+    margin-bottom: 8px;
+  }
+  .ucl-items {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .ucl-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 5px 0;
+    font-size: 12px;
+    color: var(--text-dim);
+    line-height: 1.5;
+    border-bottom: 1px solid var(--border);
+  }
+  .ucl-item:last-child { border-bottom: none; }
+  .ucl-check {
+    width: 15px; height: 15px;
+    border: 1px solid var(--border-accent);
+    border-radius: 3px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .ucl-item strong { color: var(--text); }
+  .ucl-item em { color: var(--text-muted); font-style: normal; font-size: 11px; }
+  .ucl-priority {
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-family: var(--mono);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .prio-p0 { background: var(--red-dim); color: var(--red); border: 1px solid rgba(248,81,73,.25); }
+  .prio-p1 { background: var(--orange-dim); color: var(--orange); border: 1px solid rgba(227,132,60,.25); }
+  .prio-p2 { background: var(--bg3); color: var(--text-muted); border: 1px solid var(--border); }
+
+  /* direction admission */
+  .dir-admission-tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .dat-btn {
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--bg3);
+    color: var(--text-dim);
+    transition: all .15s;
+  }
+  .dat-btn.active, .dat-btn:hover {
+    background: var(--bg2);
+    color: var(--text);
+    border-color: var(--border-accent);
+  }
+  .dat-btn.dat-ui.active    { background: var(--blue-dim); color: var(--blue); border-color: rgba(88,166,255,.4); }
+  .dat-btn.dat-img.active   { background: var(--green-dim); color: var(--green); border-color: rgba(63,185,80,.4); }
+  .dat-btn.dat-vid.active   { background: var(--orange-dim); color: var(--orange); border-color: rgba(227,132,60,.4); }
+  .dat-btn.dat-doc.active   { background: var(--cyan-dim); color: var(--cyan); border-color: rgba(57,208,216,.4); }
+  .dat-btn.dat-eval.active  { background: var(--purple-dim); color: var(--purple); border-color: rgba(188,140,255,.4); }
+
+  .dir-admission-panel { display: none; }
+  .dir-admission-panel.active { display: block; }
+
+  .dir-panel-header {
+    padding: 12px 16px;
+    border-radius: 8px 8px 0 0;
+    border: 1px solid var(--border);
+    border-bottom: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .dir-panel-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .dir-panel-body {
+    border: 1px solid var(--border);
+    border-radius: 0 0 8px 8px;
+    background: var(--bg2);
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+
+  .panel-section {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .panel-section:last-child { border-bottom: none; }
+  .panel-section-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    font-family: var(--mono);
+    margin-bottom: 10px;
+  }
+
+  .benchmark-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+  .benchmark-tag {
+    padding: 3px 10px;
+    border-radius: 5px;
+    font-size: 11px;
+    background: var(--bg3);
+    border: 1px solid var(--border-accent);
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .benchmark-tag .bm-type {
+    color: var(--text-muted);
+    font-size: 10px;
+    font-family: var(--mono);
+  }
+
+  .output-def {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 6px 10px;
+    background: var(--bg3);
+    border-radius: 6px;
+    margin-bottom: 6px;
+    font-size: 12px;
+  }
+  .output-def-label {
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-family: var(--mono);
+    flex-shrink: 0;
+    background: var(--blue-dim);
+    color: var(--blue);
+    border: 1px solid rgba(88,166,255,.3);
+  }
+  .output-def-text { color: var(--text-dim); flex: 1; }
+
+  /* ═══ AQE 美学评测矩阵 ═══ */
+  .aqe-intro-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .aqe-summary-card {
+    background: var(--bg2);
+    border: 1px solid rgba(188,140,255,.25);
+    border-radius: 10px;
+    padding: 16px 18px;
+  }
+  .aqe-sc-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--purple);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .aqe-sc-body {
+    font-size: 12px;
+    color: var(--text-dim);
+    line-height: 1.7;
+  }
+  .aqe-score-rule {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 12px;
+    color: var(--text-dim);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    justify-content: center;
+  }
+  .aqe-rule-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .aqe-rule-badge {
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-family: var(--mono);
+    flex-shrink: 0;
+  }
+  .arb-pass    { background: var(--green-dim); color: var(--green); border: 1px solid rgba(63,185,80,.3); }
+  .arb-warn    { background: var(--yellow-dim); color: var(--yellow); border: 1px solid rgba(240,192,64,.3); }
+  .arb-fail    { background: var(--red-dim); color: var(--red); border: 1px solid rgba(248,81,73,.3); }
+  .arb-block   { background: var(--orange-dim); color: var(--orange); border: 1px solid rgba(227,132,60,.3); }
+
+  /* AQE 维度卡 */
+  .aqe-dim-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  .aqe-dim-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .aqe-dim-header {
+    padding: 10px 16px;
+    display: grid;
+    grid-template-columns: auto 1fr auto auto;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    border-bottom: 1px solid transparent;
+    transition: background .15s;
+  }
+  .aqe-dim-header:hover { background: rgba(255,255,255,.02); }
+  .aqe-dim-header.open  { border-bottom-color: var(--border); }
+
+  .aqe-dim-id {
+    padding: 3px 10px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 700;
+    font-family: var(--mono);
+    flex-shrink: 0;
+  }
+  .aqe-dim-name { font-size: 13px; font-weight: 600; color: #fff; }
+  .aqe-dim-weight {
+    font-size: 12px;
+    font-family: var(--mono);
+    color: var(--text-dim);
+    flex-shrink: 0;
+  }
+  .aqe-dim-threshold {
+    padding: 2px 8px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-family: var(--mono);
+    flex-shrink: 0;
+  }
+  .aqe-dim-body {
+    display: none;
+    padding: 16px;
+    background: var(--bg2);
+  }
+  .aqe-dim-body.open { display: block; }
+  .aqe-dim-desc {
+    font-size: 12px;
+    color: var(--text-dim);
+    line-height: 1.7;
+    margin-bottom: 14px;
+  }
+
+  /* 评分锚点表 */
+  .score-anchor-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 14px;
+    font-size: 12px;
+  }
+  .score-anchor-table th {
+    padding: 6px 12px;
+    background: var(--bg3);
+    color: var(--text-dim);
+    text-align: left;
+    font-weight: 600;
+    border-bottom: 1px solid var(--border);
+    font-size: 11px;
+  }
+  .score-anchor-table td {
+    padding: 7px 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    color: var(--text-dim);
+    line-height: 1.5;
+  }
+  .score-anchor-table tr:last-child td { border-bottom: none; }
+  .score-anchor-table .score-val {
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .sv-hi  { color: var(--green); }
+  .sv-mid { color: var(--yellow); }
+  .sv-low { color: var(--red); }
+
+  .aqe-sub-dims {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .aqe-sub-dim {
+    padding: 3px 10px;
+    border-radius: 5px;
+    font-size: 11px;
+    background: var(--bg3);
+    border: 1px solid var(--border-accent);
+    color: var(--text-dim);
+  }
+  .aqe-dir-note {
+    font-size: 11px;
+    color: var(--text-muted);
+    background: var(--bg3);
+    border-radius: 6px;
+    padding: 8px 12px;
+    line-height: 1.6;
+    border-left: 3px solid var(--border-accent);
+  }
+  .aqe-dir-note strong { color: var(--text-dim); }
+
+  /* 方向适用矩阵 */
+  .aqe-applicability {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    margin-bottom: 20px;
+  }
+  .aqe-applicability th {
+    padding: 8px 10px;
+    background: var(--bg3);
+    color: var(--text-dim);
+    text-align: center;
+    border: 1px solid var(--border);
+    font-size: 11px;
+  }
+  .aqe-applicability td {
+    padding: 7px 10px;
+    border: 1px solid var(--border);
+    text-align: center;
+    color: var(--text-dim);
+  }
+  .aqe-applicability td:first-child { text-align: left; color: var(--text); font-weight: 500; }
+  .apply-full  { color: var(--green); font-weight: 700; }
+  .apply-part  { color: var(--yellow); }
+  .apply-na    { color: var(--text-muted); }
+
+  /* ═══ CHECKLIST TAB ═══ */
+  .cl-dir-tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .cl-dir-btn {
+    padding: 5px 14px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--bg3);
+    color: var(--text-dim);
+    transition: all .15s;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .cl-dir-btn:hover { color: var(--text); border-color: var(--border-accent); }
+  .cl-dir-btn.active { background: var(--purple-dim); color: var(--purple); border-color: rgba(188,140,255,.4); }
+
+  .cl-panel { display: none; }
+  .cl-panel.active { display: block; }
+
+  .cl-panel-header {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-bottom: none;
+    border-radius: 8px 8px 0 0;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .cl-panel-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .cl-panel-body {
+    border: 1px solid var(--border);
+    border-radius: 0 0 8px 8px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+
+  .cl-category {
+    border-bottom: 1px solid var(--border);
+  }
+  .cl-category:last-child { border-bottom: none; }
+  .cl-cat-header {
+    padding: 9px 16px;
+    background: var(--bg3);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+  }
+  .cl-cat-name {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    font-family: var(--mono);
+  }
+  .cl-cat-phase {
+    font-size: 10px;
+    padding: 1px 7px;
+    border-radius: 10px;
+    font-family: var(--mono);
+  }
+  .cp-pre   { background: var(--purple-dim); color: var(--purple); border: 1px solid rgba(188,140,255,.25); }
+  .cp-build { background: var(--blue-dim); color: var(--blue); border: 1px solid rgba(88,166,255,.25); }
+  .cp-exit  { background: var(--orange-dim); color: var(--orange); border: 1px solid rgba(227,132,60,.25); }
+
+  .cl-items-list { padding: 4px 0; background: var(--bg2); }
+  .cl-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 6px 16px;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--text-dim);
+    line-height: 1.5;
+  }
+  .cl-row:last-child { border-bottom: none; }
+  .cl-row strong { color: var(--text); }
+  .cl-row em { color: var(--text-muted); font-style: normal; font-size: 11px; }
+  .cl-chk {
+    width: 15px; height: 15px;
+    border: 1px solid var(--border-accent);
+    border-radius: 3px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .cl-aqe-tag {
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-family: var(--mono);
+    flex-shrink: 0;
+    background: rgba(188,140,255,.1);
+    color: var(--purple);
+    border: 1px solid rgba(188,140,255,.25);
+    margin-top: 1px;
+  }
+
+  /* ═══ EXIT / 准出评测体系 ═══ */
+  .exit-flow {
+    display: grid;
+    grid-template-columns: 1fr 40px 1fr 40px 1fr;
+    gap: 0;
+    align-items: stretch;
+    margin-bottom: 28px;
+  }
+  .exit-step {
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .exit-step-hd {
+    padding: 8px 14px;
+    font-size: 11px;
+    font-weight: 700;
+    font-family: var(--mono);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .exit-step-body {
+    padding: 12px 14px;
+    background: var(--bg2);
+    font-size: 12px;
+    color: var(--text-dim);
+    line-height: 1.6;
+  }
+  .exit-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    font-size: 20px;
+  }
+  .es-sqe { border-color: rgba(88,166,255,.25); }
+  .es-sqe .exit-step-hd { background: rgba(88,166,255,.06); color: var(--blue); border-bottom-color: rgba(88,166,255,.2); }
+  .es-aqe { border-color: rgba(188,140,255,.25); }
+  .es-aqe .exit-step-hd { background: rgba(188,140,255,.06); color: var(--purple); border-bottom-color: rgba(188,140,255,.2); }
+  .es-out { border-color: rgba(63,185,80,.25); }
+  .es-out .exit-step-hd { background: rgba(63,185,80,.06); color: var(--green); border-bottom-color: rgba(63,185,80,.2); }
+
+  .exit-result-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .exit-result-card {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .exit-rc-hd {
+    padding: 8px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .exit-rc-body {
+    padding: 12px 14px;
+    background: var(--bg2);
+    font-size: 12px;
+    color: var(--text-dim);
+    line-height: 1.6;
+  }
+
+  .decision-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    margin-bottom: 20px;
+  }
+  .decision-table th {
+    padding: 8px 12px;
+    background: var(--bg3);
+    color: var(--text-dim);
+    text-align: left;
+    border: 1px solid var(--border);
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .decision-table td {
+    padding: 7px 12px;
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    vertical-align: top;
+  }
+  .decision-table .dt-scenario { color: var(--text); font-weight: 500; }
+  .decision-table .dt-action-pass { color: var(--green); font-weight: 600; }
+  .decision-table .dt-action-watch { color: var(--yellow); font-weight: 600; }
+  .decision-table .dt-action-fail { color: var(--red); font-weight: 600; }
+  .decision-table .dt-action-block { color: var(--orange); font-weight: 600; }
+
+  /* ═══ RESPONSIVE ═══ */
+  @media (max-width: 768px) {
+    .page-header { padding: 24px 20px 20px; }
+    .nav-tabs { padding: 0 12px; }
+    .main-content { padding: 24px 20px; }
+    .header-top { flex-direction: column; }
+    .scope-cards { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+  PAGE HEADER
+══════════════════════════════════════════ -->
+<div class="page-header">
+  <div class="header-badge-row">
+    <span class="header-badge badge-design">🎨 设计侧</span>
+    <span class="header-badge badge-platform">🏛 平台把控</span>
+    <span class="header-badge badge-version">v1.0 · 2026-03</span>
+  </div>
+  <div class="header-top">
+    <div>
+      <div class="page-title">
+        Skill <span class="accent-purple">美学与体验</span><br>
+        <span class="accent-blue">准入准出</span>标准
+      </div>
+      <div class="page-subtitle">
+        面向 Skill 建设方的设计规范前置手册，覆盖五大方向（UI生成 · 图片生成 · 视频动效 · 文档 · 评测）。
+        建设前以此为准入对齐标准，建设完成后通过 AQE 评测矩阵完成准出校准。
+        设计侧与工程侧协同把控，构建高质量 Skill 体系的质量飞轮。
+      </div>
+      <div class="header-meta">
+        <span class="meta-item"><span class="meta-dot" style="background:var(--purple)"></span>准入规范（建设前）</span>
+        <span class="meta-item"><span class="meta-dot" style="background:var(--blue)"></span>AQE 美学评测矩阵</span>
+        <span class="meta-item"><span class="meta-dot" style="background:var(--green)"></span>五方向 Checklist</span>
+        <span class="meta-item"><span class="meta-dot" style="background:var(--orange)"></span>准出评测体系</span>
+      </div>
+    </div>
+    <div class="scope-cards">
+      <div class="scope-card">
+        <div class="scope-num">5</div>
+        <div class="scope-label">覆盖<br>方向</div>
+      </div>
+      <div class="scope-card">
+        <div class="scope-num" style="color:var(--blue)">3</div>
+        <div class="scope-label">评测<br>门控</div>
+      </div>
+      <div class="scope-card">
+        <div class="scope-num" style="color:var(--green)">AQE</div>
+        <div class="scope-label">美学<br>矩阵</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+  NAV TABS
+══════════════════════════════════════════ -->
+<div class="nav-tabs">
+  <div class="nav-tab active" onclick="switchTab('overview')">总览 · 框架设计</div>
+  <div class="nav-tab" onclick="switchTab('admission')">准入规范 <span class="tab-num">前置</span></div>
+  <div class="nav-tab" onclick="switchTab('aqe')">AQE 美学评测矩阵 <span class="tab-num">5维</span></div>
+  <div class="nav-tab" onclick="switchTab('checklist')">五方向 Checklist <span class="tab-num">5×</span></div>
+  <div class="nav-tab" onclick="switchTab('exit')">准出评测体系 <span class="tab-num">Gate 2+</span></div>
+</div>
+
+<!-- ══════════════════════════════════════════
+  MAIN CONTENT PLACEHOLDER
+  (各 Tab 内容将在后续 Part 中填充)
+══════════════════════════════════════════ -->
+<div class="main-content" id="mainContent">
+<!-- ══════════════════════════════════════════
+  TAB 0 · 总览 · 框架设计
+══════════════════════════════════════════ -->
+<section class="tab-section active" id="tab-overview">
+
+  <div class="section-icon-row">
+    <div class="section-icon" style="background:rgba(188,140,255,.1)">🗺</div>
+    <div class="section-title">总览 · 框架设计</div>
+  </div>
+  <div class="section-desc">
+    本标准由<strong style="color:var(--purple)">设计侧</strong>主导，聚焦 Skill 产出的<strong style="color:var(--text)">美学质量与用户体验</strong>。
+    与工程侧的 SQE-5 技术评测互补，共同构成完整的 Skill 准入准出体系。
+    所有准备建设 Skill 的团队，在启动前必须对照「准入规范」对齐标准；交付后通过「AQE 评测矩阵 + 准出评测」完成校准。
+  </div>
+
+  <!-- 全流程 -->
+  <div class="map-title"><span class="map-title-dot"></span>Skill 全生命周期 · 设计侧介入节点</div>
+  <div class="framework-flow">
+    <div class="ff-phase phase-pre">
+      <div class="ff-phase-header">Phase 0 · 准入</div>
+      <div class="ff-phase-body">
+        <div class="ff-phase-title">建设前对齐</div>
+        <div class="ff-phase-desc">Skill 动工前，建设方必须完成本文档的「准入 Checklist」</div>
+        <div class="ff-items">
+          <div class="ff-item"><span class="ff-item-dot" style="background:var(--purple)"></span>明确输出物类型</div>
+          <div class="ff-item"><span class="ff-item-dot" style="background:var(--purple)"></span>对标竞品质量锚点</div>
+          <div class="ff-item"><span class="ff-item-dot" style="background:var(--purple)"></span>美学要求白纸黑字</div>
+          <div class="ff-item"><span class="ff-item-dot" style="background:var(--purple)"></span>版权合规前置确认</div>
+        </div>
+      </div>
+    </div>
+    <div class="ff-arrow">→</div>
+    <div class="ff-phase phase-build">
+      <div class="ff-phase-header">Phase 1 · 建设</div>
+      <div class="ff-phase-body">
+        <div class="ff-phase-title">按规范构建</div>
+        <div class="ff-phase-desc">工程侧按技术路线建设，设计侧可在关键节点介入 Review</div>
+        <div class="ff-items">
+          <div class="ff-item"><span class="ff-item-dot" style="background:var(--blue)"></span>Gate 0 自查（工程侧）</div>
+          <div class="ff-item"><span class="ff-item-dot" style="background:var(--blue)"></span>Gate 1 SQE-5 自动评测</div>
+          <div class="ff-item"><span class="ff-item-dot" style="background:var(--blue)"></span>设计侧可提前试用</div>
+        </div>
+      </div>
+    </div>
+    <div class="ff-arrow">→</div>
+    <div class="ff-phase phase-eval">
+      <div class="ff-phase-header">Phase 2 · 准出</div>
+      <div class="ff-phase-body">
+        <div class="ff-phase-title">设计侧把关</div>
+        <div class="ff-phase-desc">Gate 2 由设计师 / PD 执行，AQE 美学矩阵是核心评分工具</div>
+        <div class="ff-items">
+          <div class="ff-item"><span class="ff-item-dot" style="background:var(--orange)"></span>AQE 5维评分</div>
+          <div class="ff-item"><span class="ff-item-dot" style="background:var(--orange)"></span>体验卡 Q1–Q5</div>
+          <div class="ff-item"><span class="ff-item-dot" style="background:var(--orange)"></span>方向专属 Checklist</div>
+          <div class="ff-item"><span class="ff-item-dot" style="background:var(--orange)"></span>任意项不达标 → 打回</div>
+        </div>
+      </div>
+    </div>
+    <div class="ff-arrow">→</div>
+    <div class="ff-phase phase-release">
+      <div class="ff-phase-header">Phase 3 · 上线</div>
+      <div class="ff-phase-body">
+        <div class="ff-phase-title">上线 + 持续监测</div>
+        <div class="ff-phase-desc">进入 Layer B 持续监测，美学退化触发重走 Gate 2</div>
+        <div class="ff-items">
+          <div class="ff-item"><span class="ff-item-dot" style="background:var(--green)"></span>Layer B 健康仪表盘</div>
+          <div class="ff-item"><span class="ff-item-dot" style="background:var(--green)"></span>季度 AQE 趋势复盘</div>
+          <div class="ff-item"><span class="ff-item-dot" style="background:var(--green)"></span>Known Failures 沉淀</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 分工边界 -->
+  <hr class="divider">
+  <div class="map-title"><span class="map-title-dot"></span>设计侧 vs 工程侧 · 职责边界</div>
+  <div class="role-split">
+    <div class="role-card">
+      <div class="role-card-header" style="background:rgba(188,140,255,.05);border-bottom-color:rgba(188,140,255,.2)">
+        <span style="font-size:16px">🎨</span>
+        <span style="color:var(--purple)">设计侧负责（本文档范围）</span>
+      </div>
+      <div class="role-card-body">
+        <div class="role-item">
+          <span class="role-badge rb-design">准入</span>
+          <span>制定<strong>美学与体验准入规范</strong>，前置给所有 Skill 建设方</span>
+        </div>
+        <div class="role-item">
+          <span class="role-badge rb-design">标准</span>
+          <span><strong>AQE 美学评测矩阵</strong>：视觉和谐度、色彩美学、版式规范、品牌一致性、可访问性</span>
+        </div>
+        <div class="role-item">
+          <span class="role-badge rb-design">Gate 2</span>
+          <span>人工体验抽测执行者，使用「体验卡 v2.0 + AQE Checklist」打分</span>
+        </div>
+        <div class="role-item">
+          <span class="role-badge rb-design">方向</span>
+          <span>五大方向（UI/图片/视频/文档/评测）的<strong>专属美学 Checklist</strong></span>
+        </div>
+        <div class="role-item">
+          <span class="role-badge rb-design">飞轮</span>
+          <span>沉淀美学失败案例，注入到下一批 Skill 的准入规范，驱动质量自进化</span>
+        </div>
+      </div>
+    </div>
+    <div class="role-card">
+      <div class="role-card-header" style="background:rgba(88,166,255,.05);border-bottom-color:rgba(88,166,255,.2)">
+        <span style="font-size:16px">⚙️</span>
+        <span style="color:var(--blue)">工程侧负责（SQE-5 范围）</span>
+      </div>
+      <div class="role-card-body">
+        <div class="role-item">
+          <span class="role-badge rb-eng">Gate 0</span>
+          <span>Skill 设计者自查：description 规范、触发词覆盖、输出示例完整性</span>
+        </div>
+        <div class="role-item">
+          <span class="role-badge rb-eng">Gate 1</span>
+          <span><strong>SQE-5 自动评测</strong>：D1触发 / D2理解 / D3产出 / D4边界 / D5文档，LLM-as-Judge</span>
+        </div>
+        <div class="role-item">
+          <span class="role-badge rb-eng">技术</span>
+          <span>代码可用性、API 稳定性、响应时间、边界错误处理</span>
+        </div>
+        <div class="role-item">
+          <span class="role-badge rb-eng">回归</span>
+          <span>版本迭代后的回归评（pass@k=3 全过才算稳定上线）</span>
+        </div>
+        <div class="role-item">
+          <span class="role-badge rb-joint">协同</span>
+          <span><strong>Gate 2 共同执行</strong>：设计师打美学分，PD 打体验分，综合判断是否上线</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 五大方向 -->
+  <hr class="divider">
+  <div class="map-title"><span class="map-title-dot"></span>五大方向 · 设计侧覆盖全景</div>
+  <div class="direction-grid">
+    <div class="dir-card dir-ui">
+      <div class="dir-icon">🖥</div>
+      <div class="dir-name">UI 生成</div>
+      <div class="dir-id">DIR-01</div>
+      <div class="dir-skills">布局·视觉层级·响应式·组件规范</div>
+    </div>
+    <div class="dir-card dir-img">
+      <div class="dir-icon">🖼</div>
+      <div class="dir-name">图片生成</div>
+      <div class="dir-id">DIR-02</div>
+      <div class="dir-skills">色彩·构图·主体清晰·版权合规</div>
+    </div>
+    <div class="dir-card dir-vid">
+      <div class="dir-icon">🎬</div>
+      <div class="dir-name">视频动效</div>
+      <div class="dir-id">DIR-03</div>
+      <div class="dir-skills">节奏·流畅度·品牌一致性·帧率</div>
+    </div>
+    <div class="dir-card dir-doc">
+      <div class="dir-icon">📄</div>
+      <div class="dir-name">文档 / PPT</div>
+      <div class="dir-id">DIR-04</div>
+      <div class="dir-skills">信息密度·版式·字体·可读性</div>
+    </div>
+    <div class="dir-card dir-eval">
+      <div class="dir-icon">📊</div>
+      <div class="dir-name">评测</div>
+      <div class="dir-id">DIR-05</div>
+      <div class="dir-skills">评分维度·标注一致性·反馈质量</div>
+    </div>
+  </div>
+
+  <!-- 三大设计原则 -->
+  <hr class="divider">
+  <div class="map-title"><span class="map-title-dot"></span>设计侧核心原则（贯穿全流程）</div>
+  <div class="principle-row">
+    <div class="principle-card">
+      <div class="principle-num">PRINCIPLE 01</div>
+      <div class="principle-title">标准前置，不做事后补救</div>
+      <div class="principle-body">
+        美学与体验标准必须在 Skill 动工前完成对齐。建设方拿到规范 → 工程实现 → 设计评测，
+        不允许「先做完再来和设计对齐」，这会导致大量返工成本。
+      </div>
+    </div>
+    <div class="principle-card">
+      <div class="principle-num">PRINCIPLE 02</div>
+      <div class="principle-title">竞品对标 = 质量锚点</div>
+      <div class="principle-body">
+        每个方向必须有明确的竞品对标目标（如 UI 生成对标 v0.dev，PPT 对标 Skywork Agent）。
+        「达到竞品水平」是合格线，而非「可以用就行」。无竞品可对标的方向需额外论证标准来源。
+      </div>
+    </div>
+    <div class="principle-card">
+      <div class="principle-num">PRINCIPLE 03</div>
+      <div class="principle-title">美学失败必须可溯源</div>
+      <div class="principle-body">
+        Gate 2 每次打回必须标注具体失分维度（如「色彩对比度不足 AQE-C2」），
+        写入 Known Failures 库。下一批 Skill 的准入规范自动包含这些已知失败模式的防止条款。
+      </div>
+    </div>
+  </div>
+
+  <div class="note-box" style="border-color:rgba(188,140,255,.3);background:rgba(188,140,255,.04)">
+    <strong>📌 如何使用本文档</strong><br>
+    Skill 建设方：先看「准入规范」Tab → 按五大方向找到对应 Checklist → 建设完成后主动申请 Gate 2 设计评测。<br>
+    设计评测人员：使用「AQE 美学评测矩阵」Tab 打分，结合「准出评测体系」Tab 的判定规则做上线决策。
+  </div>
+
+</section>
+  <!-- Tab sections will be injected here -->
+
+<!-- ══════════════════════════════════════════
+  TAB 1 · 准入规范
+══════════════════════════════════════════ -->
+<section class="tab-section" id="tab-admission">
+
+  <div class="section-icon-row">
+    <div class="section-icon" style="background:rgba(188,140,255,.1)">📋</div>
+    <div class="section-title">准入规范 — 建设前必须对齐</div>
+  </div>
+  <div class="section-desc">
+    本清单面向 <strong style="color:var(--text)">Skill 建设方</strong>。在开始开发任何设计类 Skill 之前，必须逐项完成对齐。
+    未完成准入对齐即开始建设的 Skill，即使功能完整，也会在 Gate 2 因「美学方向偏差」被打回，造成大量返工成本。
+  </div>
+
+  <!-- 三个统计 -->
+  <div class="admission-intro">
+    <div class="adm-stat">
+      <div class="adm-stat-num" style="color:var(--red)">P0</div>
+      <div class="adm-stat-info">
+        <div class="adm-stat-label">必须在动工前确认</div>
+        <div class="adm-stat-desc">输出物类型 + 竞品对标 + 版权路线，缺一不可</div>
+      </div>
+    </div>
+    <div class="adm-stat">
+      <div class="adm-stat-num" style="color:var(--orange)">P1</div>
+      <div class="adm-stat-info">
+        <div class="adm-stat-label">建设过程中持续遵守</div>
+        <div class="adm-stat-desc">美学参数、品牌规范、可访问性基线</div>
+      </div>
+    </div>
+    <div class="adm-stat">
+      <div class="adm-stat-num" style="color:var(--blue)">P2</div>
+      <div class="adm-stat-info">
+        <div class="adm-stat-label">上线前完成补充</div>
+        <div class="adm-stat-desc">边界说明、失败模式预列、文档补全</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 通用准入清单 -->
+  <div class="map-title"><span class="map-title-dot"></span>通用准入清单（五大方向共用）</div>
+  <div class="universal-checklist">
+    <div class="ucl-header">
+      <div class="ucl-title">
+        <span>📌</span>
+        通用准入清单 — 所有设计类 Skill 必须完成
+      </div>
+      <div class="ucl-subtitle">任意 P0 项未确认 → 禁止开始建设</div>
+    </div>
+    <div class="ucl-body">
+
+      <div class="ucl-group">
+        <div class="ucl-group-name">A · 输出物定义（最核心）</div>
+        <div class="ucl-items">
+          <div class="ucl-item">
+            <div class="ucl-check">□</div>
+            <span class="ucl-priority prio-p0">P0</span>
+            <span><strong>输出物类型已明确</strong>：是 HTML 代码 / SVG 代码 / PNG 图片 / PPTX 文件 / JSON 动效 / 纯文字报告？
+            <em>（不能笼统写「生成设计稿」，必须精确到格式）</em></span>
+          </div>
+          <div class="ucl-item">
+            <div class="ucl-check">□</div>
+            <span class="ucl-priority prio-p0">P0</span>
+            <span><strong>有 ≥ 1 个完整输出示例</strong>：「用户输入 X → Skill 产出 Y」的完整链路示例已在规范文档中写明</span>
+          </div>
+          <div class="ucl-item">
+            <div class="ucl-check">□</div>
+            <span class="ucl-priority prio-p0">P0</span>
+            <span><strong>输出精度已定义</strong>：是原型级（可走查，不要求像素精准）还是生产级（直接可用，0 报错）？
+            <em>（两者质量标准完全不同，必须二选一）</em></span>
+          </div>
+          <div class="ucl-item">
+            <div class="ucl-check">□</div>
+            <span class="ucl-priority prio-p1">P1</span>
+            <span><strong>输出尺寸/分辨率已约束</strong>：UI 类需定义最低支持分辨率，图片类需定义最低 DPI，视频类需定义帧率和尺寸</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ucl-group">
+        <div class="ucl-group-name">B · 竞品对标锚点</div>
+        <div class="ucl-items">
+          <div class="ucl-item">
+            <div class="ucl-check">□</div>
+            <span class="ucl-priority prio-p0">P0</span>
+            <span><strong>已指定质量对标竞品</strong>：从下方「五大方向竞品参考表」中选定，或提供同等可比较的标准来源。
+            <em>（「比竞品好一点」不是标准，必须有具体的可对比维度）</em></span>
+          </div>
+          <div class="ucl-item">
+            <div class="ucl-check">□</div>
+            <span class="ucl-priority prio-p1">P1</span>
+            <span><strong>已做竞品实测</strong>：用相同 Prompt 测过竞品的输出质量，截图存档作为 Gate 2 的对比基准</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ucl-group">
+        <div class="ucl-group-name">C · 版权与合规</div>
+        <div class="ucl-items">
+          <div class="ucl-item">
+            <div class="ucl-check">□</div>
+            <span class="ucl-priority prio-p0">P0</span>
+            <span><strong>字体使用路线已确定</strong>：使用系统字体 / 开源字体（如 Noto Sans, Inter） / 商用授权字体？
+            <em>（不得默认使用苹方、微软雅黑等未授权商用字体生成可商用内容）</em></span>
+          </div>
+          <div class="ucl-item">
+            <div class="ucl-check">□</div>
+            <span class="ucl-priority prio-p0">P0</span>
+            <span><strong>图片/插画来源合规</strong>：AI 生图路线（确认模型许可证）/ 开源图库（Unsplash/Pexels 商用协议）/ 自有素材？
+            <em>（不得直接引用受版权保护的品牌图片、人物写真）</em></span>
+          </div>
+          <div class="ucl-item">
+            <div class="ucl-check">□</div>
+            <span class="ucl-priority prio-p1">P1</span>
+            <span><strong>品牌风格模仿有边界</strong>：若涉及「模仿某品牌风格」功能，已明确只能用于该品牌自有物料生产，
+            不得用于冒充其他品牌</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ucl-group">
+        <div class="ucl-group-name">D · 美学基线要求</div>
+        <div class="ucl-items">
+          <div class="ucl-item">
+            <div class="ucl-check">□</div>
+            <span class="ucl-priority prio-p0">P0</span>
+            <span><strong>色彩对比度达标</strong>：正文文字与背景对比度 ≥ 4.5:1（WCAG AA），
+            大号标题 ≥ 3:1。<em>（设计 Skill 产出含文字时必须满足）</em></span>
+          </div>
+          <div class="ucl-item">
+            <div class="ucl-check">□</div>
+            <span class="ucl-priority prio-p1">P1</span>
+            <span><strong>颜色不是唯一信息载体</strong>：图表、状态标识等不能只靠颜色区分，需配合文字标注或图形符号</span>
+          </div>
+          <div class="ucl-item">
+            <div class="ucl-check">□</div>
+            <span class="ucl-priority prio-p1">P1</span>
+            <span><strong>默认输出有「美学基准档」</strong>：即使用户不给任何风格指导，Skill 的默认输出也应有基本审美
+            （有视觉层级、颜色不杂乱、布局不拥挤）</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ucl-group">
+        <div class="ucl-group-name">E · 边界与失败处理</div>
+        <div class="ucl-items">
+          <div class="ucl-item">
+            <div class="ucl-check">□</div>
+            <span class="ucl-priority prio-p1">P1</span>
+            <span><strong>已定义「不做什么」</strong>：Skill 的能力边界在规范文档中有明确说明，
+            防止用户期望管理失败导致 Gate 2 「意图覆盖度」低分</span>
+          </div>
+          <div class="ucl-item">
+            <div class="ucl-check">□</div>
+            <span class="ucl-priority prio-p1">P1</span>
+            <span><strong>输入不完整时有降级策略</strong>：用户只提供了部分信息，Skill 应给出「基于已知信息的最佳猜测 + 可执行澄清引导」，
+            不得静默失败</span>
+          </div>
+          <div class="ucl-item">
+            <div class="ucl-check">□</div>
+            <span class="ucl-priority prio-p2">P2</span>
+            <span><strong>已预列 3 条已知失败模式</strong>：参考同类 Skill 的 Known Failures，在开发前就把高概率失败场景写入规范</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 五大方向专属准入要求 -->
+  <hr class="divider">
+  <div class="map-title"><span class="map-title-dot"></span>五大方向专属准入要求（选对应方向查看）</div>
+
+  <div class="dir-admission-tabs">
+    <div class="dat-btn dat-ui active" onclick="switchAdmDir('ui', this)">🖥 UI 生成</div>
+    <div class="dat-btn dat-img" onclick="switchAdmDir('img', this)">🖼 图片生成</div>
+    <div class="dat-btn dat-vid" onclick="switchAdmDir('vid', this)">🎬 视频动效</div>
+    <div class="dat-btn dat-doc" onclick="switchAdmDir('doc', this)">📄 文档 / PPT</div>
+    <div class="dat-btn dat-eval" onclick="switchAdmDir('eval', this)">📊 评测</div>
+  </div>
+
+  <!-- DIR-01 UI生成 -->
+  <div class="dir-admission-panel active" id="adm-ui">
+    <div class="dir-panel-header" style="background:rgba(88,166,255,.04);border-color:rgba(88,166,255,.25)">
+      <div class="dir-panel-title">
+        <span>🖥</span>
+        <span style="color:var(--blue)">DIR-01 · UI 生成</span>
+      </div>
+      <div style="font-size:11px;color:var(--text-dim)">适用：B端控制台 / H5落地页 / 原型 / 仪表盘 / 图标选配</div>
+    </div>
+    <div class="dir-panel-body">
+      <div class="panel-section">
+        <div class="panel-section-title">竞品对标参考表</div>
+        <div class="benchmark-row">
+          <div class="benchmark-tag"><span class="bm-type">B端控制台</span> v0.dev</div>
+          <div class="benchmark-tag"><span class="bm-type">HTML原型</span> Claude Artifacts</div>
+          <div class="benchmark-tag"><span class="bm-type">落地页</span> Framer AI</div>
+          <div class="benchmark-tag"><span class="bm-type">仪表盘</span> Vercel AI + ECharts示例</div>
+          <div class="benchmark-tag"><span class="bm-type">图标选配</span> Figma 图标插件</div>
+        </div>
+      </div>
+      <div class="panel-section">
+        <div class="panel-section-title">输出物定义必须回答</div>
+        <div class="output-def">
+          <span class="output-def-label">必答</span>
+          <span class="output-def-text">输出是 React 组件代码 / 纯 HTML 文件 / Figma JSON / 截图？选定后不得中途变更</span>
+        </div>
+        <div class="output-def">
+          <span class="output-def-label">必答</span>
+          <span class="output-def-text">使用哪个组件库？（shadcn/ui / Ant Design / Tailwind / 无框架）必须在准入时锁定</span>
+        </div>
+        <div class="output-def">
+          <span class="output-def-label">必答</span>
+          <span class="output-def-text">最低支持分辨率？B端建议 1280px，H5 建议 375px（iPhone SE 兜底）</span>
+        </div>
+      </div>
+      <div class="panel-section">
+        <div class="panel-section-title">专属美学准入要求（P0）</div>
+        <div class="ucl-items">
+          <div class="ucl-item"><div class="ucl-check">□</div><span class="ucl-priority prio-p0">P0</span><span><strong>视觉层级存在</strong>：生成的 UI 必须有主次之分（标题 > 正文 > 辅助信息），字号对比 ≥ 2 级（如 20px / 14px / 12px）</span></div>
+          <div class="ucl-item"><div class="ucl-check">□</div><span class="ucl-priority prio-p0">P0</span><span><strong>布局不崩溃</strong>：在定义的最低分辨率下，无元素越界/叠压/截断。需在规范中声明测试分辨率</span></div>
+          <div class="ucl-item"><div class="ucl-check">□</div><span class="ucl-priority prio-p0">P0</span><span><strong>间距体系一致</strong>：使用 4px 或 8px 基础间距单位，同类元素间距统一，不出现随机值（如 7px、13px）</span></div>
+          <div class="ucl-item"><div class="ucl-check">□</div><span class="ucl-priority prio-p1">P1</span><span><strong>颜色不超过 5 个主色系</strong>：默认输出不使用超过 5 个不同色相；若无品牌色输入，使用预定义的中性调色盘</span></div>
+          <div class="ucl-item"><div class="ucl-check">□</div><span class="ucl-priority prio-p1">P1</span><span><strong>交互状态有视觉反馈</strong>：按钮有 hover/active 状态，表单有 focus 状态，不全是静态样式</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIR-02 图片生成 -->
+  <div class="dir-admission-panel" id="adm-img">
+    <div class="dir-panel-header" style="background:rgba(63,185,80,.04);border-color:rgba(63,185,80,.25)">
+      <div class="dir-panel-title">
+        <span>🖼</span>
+        <span style="color:var(--green)">DIR-02 · 图片生成</span>
+      </div>
+      <div style="font-size:11px;color:var(--text-dim)">适用：SVG插画 / 文生图 / 图生图 / 配图生成 / 图片裂变</div>
+    </div>
+    <div class="dir-panel-body">
+      <div class="panel-section">
+        <div class="panel-section-title">竞品对标参考表</div>
+        <div class="benchmark-row">
+          <div class="benchmark-tag"><span class="bm-type">SVG插画</span> GPT-4o SVG输出</div>
+          <div class="benchmark-tag"><span class="bm-type">文生图综合</span> Gemini 2.5 Flash Image</div>
+          <div class="benchmark-tag"><span class="bm-type">文字渲染</span> GPT-4o Image</div>
+          <div class="benchmark-tag"><span class="bm-type">写实图</span> Flux.1 Dev</div>
+          <div class="benchmark-tag"><span class="bm-type">版权安全</span> Adobe Firefly</div>
+        </div>
+      </div>
+      <div class="panel-section">
+        <div class="panel-section-title">输出物定义必须回答</div>
+        <div class="output-def">
+          <span class="output-def-label">必答</span>
+          <span class="output-def-text">输出格式：SVG 代码 / PNG / WebP / JPEG？以及最低分辨率（建议 ≥ 1024×1024）</span>
+        </div>
+        <div class="output-def">
+          <span class="output-def-label">必答</span>
+          <span class="output-def-text">使用哪个模型/技术路线？技术路线锁定后，评测基准才能确定（不同模型质量差异极大）</span>
+        </div>
+        <div class="output-def">
+          <span class="output-def-label">必答</span>
+          <span class="output-def-text">版权路线？（AI生成 → 确认模型许可证 / 图库 → 确认商用协议 / 自有素材）</span>
+        </div>
+      </div>
+      <div class="panel-section">
+        <div class="panel-section-title">专属美学准入要求（P0）</div>
+        <div class="ucl-items">
+          <div class="ucl-item"><div class="ucl-check">□</div><span class="ucl-priority prio-p0">P0</span><span><strong>主体清晰度标准</strong>：主体物体边界清晰，无明显畸变（人物肢体、文字、logo）。已写明主体清晰度的最低可接受标准</span></div>
+          <div class="ucl-item"><div class="ucl-check">□</div><span class="ucl-priority prio-p0">P0</span><span><strong>提示词遵循率有指标</strong>：关键视觉元素出现率 ≥ 90%。已定义「关键元素」的判断方法</span></div>
+          <div class="ucl-item"><div class="ucl-check">□</div><span class="ucl-priority prio-p0">P0</span><span><strong>内容安全过滤</strong>：不生成真实人物肖像（未授权）、暴力、成人内容。过滤机制已在规范中说明</span></div>
+          <div class="ucl-item"><div class="ucl-check">□</div><span class="ucl-priority prio-p1">P1</span><span><strong>色彩美学基线</strong>：默认输出的色相饱和度适中（不过饱和/不发灰），冷暖关系协调。已写明默认色调倾向</span></div>
+          <div class="ucl-item"><div class="ucl-check">□</div><span class="ucl-priority prio-p1">P1</span><span><strong>构图平衡</strong>：主体不被裁切，有合理留白，不出现极端构图（主体完全偏角、大面积空白）</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIR-03 视频动效 -->
+  <div class="dir-admission-panel" id="adm-vid">
+    <div class="dir-panel-header" style="background:rgba(227,132,60,.04);border-color:rgba(227,132,60,.25)">
+      <div class="dir-panel-title">
+        <span>🎬</span>
+        <span style="color:var(--orange)">DIR-03 · 视频 / 动效</span>
+      </div>
+      <div style="font-size:11px;color:var(--text-dim)">适用：CSS微动效(L1) / Lottie动效(L2) / Remotion视频 / AI视频生成(L3)</div>
+    </div>
+    <div class="dir-panel-body">
+      <div class="panel-section">
+        <div class="panel-section-title">动效复杂度分级（必须在准入时选定）</div>
+        <div class="benchmark-row">
+          <div class="benchmark-tag"><span class="bm-type">L1微动效</span> Framer Motion示例</div>
+          <div class="benchmark-tag"><span class="bm-type">L2独立动效</span> LottieFiles优质案例</div>
+          <div class="benchmark-tag"><span class="bm-type">L3复杂视频</span> Remotion示例库</div>
+        </div>
+      </div>
+      <div class="panel-section">
+        <div class="panel-section-title">输出物定义必须回答</div>
+        <div class="output-def"><span class="output-def-label">必答</span><span class="output-def-text">技术路线：CSS动效 / SVG动效 / Lottie JSON / Remotion(React) / AI视频(Kling/Sora)？</span></div>
+        <div class="output-def"><span class="output-def-label">必答</span><span class="output-def-text">交付格式：可在浏览器运行的代码文件 / Lottie JSON / MP4 视频文件？</span></div>
+        <div class="output-def"><span class="output-def-label">必答</span><span class="output-def-text">时长范围和帧率标准（L1: ≤0.5s / L2: ≤3s / L3: ≤30s；默认 60fps）</span></div>
+      </div>
+      <div class="panel-section">
+        <div class="panel-section-title">专属美学准入要求（P0）</div>
+        <div class="ucl-items">
+          <div class="ucl-item"><div class="ucl-check">□</div><span class="ucl-priority prio-p0">P0</span><span><strong>缓动函数非线性</strong>：禁止使用 linear ease（匀速）作为默认动效，必须使用 ease-out / ease-in-out 或自定义贝塞尔曲线</span></div>
+          <div class="ucl-item"><div class="ucl-check">□</div><span class="ucl-priority prio-p0">P0</span><span><strong>节奏感标准</strong>：UI 微动效时长 200–400ms，过渡动效 300–500ms，已写明各类动效的默认时长范围</span></div>
+          <div class="ucl-item"><div class="ucl-check">□</div><span class="ucl-priority prio-p1">P1</span><span><strong>品牌一致性</strong>：若涉及品牌物料，动效速度/风格与品牌调性匹配（如活泼品牌 → 弹性动效，严肃品牌 → 克制过渡）</span></div>
+          <div class="ucl-item"><div class="ucl-check">□</div><span class="ucl-priority prio-p1">P1</span><span><strong>尊重 prefers-reduced-motion</strong>：所有浏览器端动效必须响应系统「减少动态效果」偏好设置</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIR-04 文档/PPT -->
+  <div class="dir-admission-panel" id="adm-doc">
+    <div class="dir-panel-header" style="background:rgba(57,208,216,.04);border-color:rgba(57,208,216,.25)">
+      <div class="dir-panel-title">
+        <span>📄</span>
+        <span style="color:var(--cyan)">DIR-04 · 文档 / PPT</span>
+      </div>
+      <div style="font-size:11px;color:var(--text-dim)">适用：品牌屋PPT / 信息图 / 调研报告 / 设计规范文档</div>
+    </div>
+    <div class="dir-panel-body">
+      <div class="panel-section">
+        <div class="panel-section-title">竞品对标参考表</div>
+        <div class="benchmark-row">
+          <div class="benchmark-tag"><span class="bm-type">品牌屋PPT</span> Skywork Agent</div>
+          <div class="benchmark-tag"><span class="bm-type">视觉风格PPT</span> Gamma.app</div>
+          <div class="benchmark-tag"><span class="bm-type">调研报告</span> Notion AI</div>
+          <div class="benchmark-tag"><span class="bm-type">信息图</span> infovis-autoevo内部基准</div>
+        </div>
+      </div>
+      <div class="panel-section">
+        <div class="panel-section-title">输出物定义必须回答（PPT方向的关键决策）</div>
+        <div class="output-def"><span class="output-def-label">必答</span><span class="output-def-text">路线选择（二选一，不能两者兼顾）：「信息架构完备」路线（可编辑、结构严谨）vs「美学表现优先」路线（视觉精美、结构简单）</span></div>
+        <div class="output-def"><span class="output-def-label">必答</span><span class="output-def-text">输出格式：.pptx 文件 / HTML 幻灯片 / Markdown+CSS / Marp？各格式可编辑性完全不同</span></div>
+        <div class="output-def"><span class="output-def-label">必答</span><span class="output-def-text">字体方案：使用哪些字体？必须是开源/授权字体（如 Noto Sans SC、思源黑体、MiSans）</span></div>
+      </div>
+      <div class="panel-section">
+        <div class="panel-section-title">专属美学准入要求（P0）</div>
+        <div class="ucl-items">
+          <div class="ucl-item"><div class="ucl-check">□</div><span class="ucl-priority prio-p0">P0</span><span><strong>信息密度标准</strong>：每页 PPT 核心信息点 ≤ 3 条，每条 ≤ 25 字。已在规范中写明信息密度上限</span></div>
+          <div class="ucl-item"><div class="ucl-check">□</div><span class="ucl-priority prio-p0">P0</span><span><strong>字体层级不超过 3 级</strong>：标题 / 副标题 / 正文，字号比例合理（建议 1:0.7:0.5），不出现 4 种以上字号混用</span></div>
+          <div class="ucl-item"><div class="ucl-check">□</div><span class="ucl-priority prio-p0">P0</span><span><strong>版面留白存在</strong>：内容区域不超过版面的 70%，边距 ≥ 40px（1080p），不出现「满屏文字」的布局</span></div>
+          <div class="ucl-item"><div class="ucl-check">□</div><span class="ucl-priority prio-p1">P1</span><span><strong>色彩方案一致</strong>：全文档使用统一的主色调，不超过 3 个强调色，配色方案在准入时确定</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIR-05 评测 -->
+  <div class="dir-admission-panel" id="adm-eval">
+    <div class="dir-panel-header" style="background:rgba(188,140,255,.04);border-color:rgba(188,140,255,.25)">
+      <div class="dir-panel-title">
+        <span>📊</span>
+        <span style="color:var(--purple)">DIR-05 · 评测</span>
+      </div>
+      <div style="font-size:11px;color:var(--text-dim)">适用：UI评测 / 图片美学评测 / 动效质量评测 / 文档评测 / 设计走查</div>
+    </div>
+    <div class="dir-panel-body">
+      <div class="panel-section">
+        <div class="panel-section-title">评测 Skill 的特殊准入要求</div>
+        <div class="output-def"><span class="output-def-label">必答</span><span class="output-def-text">评测对象类型（UI截图 / 图片文件 / 代码 / 文档）？评测输入必须精确定义</span></div>
+        <div class="output-def"><span class="output-def-label">必答</span><span class="output-def-text">评分输出格式：数值分（0-10）/ 等级（ABCDE）/ 布尔（pass/fail）/ 维度报告？</span></div>
+        <div class="output-def"><span class="output-def-label">必答</span><span class="output-def-text">人工标注基准：有 ≥ 20 条人工标注样本作为 LLM-as-Judge 的校准基准？</span></div>
+      </div>
+      <div class="panel-section">
+        <div class="panel-section-title">专属准入要求（P0）</div>
+        <div class="ucl-items">
+          <div class="ucl-item"><div class="ucl-check">□</div><span class="ucl-priority prio-p0">P0</span><span><strong>评分维度可解释</strong>：每个评分维度有明确的「1分是什么样 / 5分是什么样 / 10分是什么样」的描述，两个人用同一标准打分结果一致</span></div>
+          <div class="ucl-item"><div class="ucl-check">□</div><span class="ucl-priority prio-p0">P0</span><span><strong>已知 Ground Truth 样本</strong>：准入前准备 ≥ 10 条有明确答案的测试用例，用于验证评测 Skill 的准确率</span></div>
+          <div class="ucl-item"><div class="ucl-check">□</div><span class="ucl-priority prio-p1">P1</span><span><strong>IAA 标准已定义</strong>：Inter-Annotator Agreement 目标值（建议 Cohen's κ ≥ 0.7），低于此值说明评分标准本身不清晰</span></div>
+          <div class="ucl-item"><div class="ucl-check">□</div><span class="ucl-priority prio-p1">P1</span><span><strong>反馈可执行</strong>：评测输出的问题描述必须是「可执行的修改建议」，不是单纯打低分（「色彩对比度不足，建议将文字色改为 #1a1a1a」比「视觉效果差」有用）</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="note-box" style="margin-top:20px;border-color:rgba(240,192,64,.3);background:rgba(240,192,64,.04)">
+    <strong>⚠️ 准入对齐流程</strong><br>
+    建设方完成本 Checklist 后 → 提交给设计侧 Review（预计 1 个工作日）→ 设计侧确认签字 → 建设方可开始工程实现。
+    <br>未完成准入对齐直接开始建设的，Gate 2 评测不通过不予上线，且返工成本由建设方承担。
+  </div>
+
+</section>
+
+<!-- ══════════════════════════════════════════
+  TAB 2 · AQE 美学评测矩阵
+══════════════════════════════════════════ -->
+<section class="tab-section" id="tab-aqe">
+
+  <div class="section-icon-row">
+    <div class="section-icon" style="background:rgba(57,208,216,.1)">🎨</div>
+    <div class="section-title">AQE 美学评测矩阵（Aesthetic Quality Evaluation）</div>
+  </div>
+  <div class="section-desc">
+    AQE 是设计侧专有的美学质量评测工具，在 <strong style="color:var(--text)">Gate 2 人工体验抽测</strong>中由设计师执行。
+    覆盖 5 个美学维度，每维度带权重和评分锚点。综合分 ≥ 7.5 且无任何维度 &lt; 6.0 方可通过。
+    与工程侧 SQE-5 并列使用，两者缺一不可。
+  </div>
+
+  <!-- 总览 + 通过规则 -->
+  <div class="aqe-intro-row">
+    <div class="aqe-summary-card">
+      <div class="aqe-sc-title">📐 AQE = 设计侧专属评测语言</div>
+      <div class="aqe-sc-body">
+        SQE-5（工程侧）解决「能不能用」的问题 ——  触发准确、意图理解、产出可用。<br>
+        AQE（设计侧）解决「好不好看 / 好不好用」的问题 —— 视觉层级、色彩美学、版式规范、品牌一致性、可访问性。<br><br>
+        两套标准都必须通过，Skill 才能上线。
+      </div>
+    </div>
+    <div class="aqe-score-rule">
+      <div style="font-size:11px;font-weight:700;color:var(--text-dim);margin-bottom:4px;text-transform:uppercase;letter-spacing:.5px">评分判定规则</div>
+      <div class="aqe-rule-row"><span class="aqe-rule-badge arb-pass">PASS</span><span>综合分 ≥ 7.5，且无任何维度 &lt; 6.0</span></div>
+      <div class="aqe-rule-row"><span class="aqe-rule-badge arb-warn">WATCH</span><span>综合分 7.0–7.4，可有条件上线，但需在 2 周内修复</span></div>
+      <div class="aqe-rule-row"><span class="aqe-rule-badge arb-fail">FAIL</span><span>综合分 &lt; 7.0，或任意维度 &lt; 6.0 → 打回修改</span></div>
+      <div class="aqe-rule-row"><span class="aqe-rule-badge arb-block">BLOCK</span><span>AQE-E（可访问性）任意子项 &lt; 5.0 → 强制阻断上线</span></div>
+    </div>
+  </div>
+
+  <!-- 5 个维度 -->
+  <div class="map-title"><span class="map-title-dot"></span>AQE 5 维度评测矩阵（点击展开详情）</div>
+  <div class="aqe-dim-grid">
+
+    <!-- AQE-A 视觉层级 -->
+    <div class="aqe-dim-card">
+      <div class="aqe-dim-header open" onclick="toggleAqe(this)">
+        <span class="aqe-dim-id" style="background:rgba(88,166,255,.12);color:var(--blue);border:1px solid rgba(88,166,255,.3)">AQE-A</span>
+        <span class="aqe-dim-name">视觉层级与信息架构</span>
+        <span class="aqe-dim-weight">权重 30%</span>
+        <span class="aqe-dim-threshold" style="background:var(--blue-dim);color:var(--blue);border:1px solid rgba(88,166,255,.3)">通过线 ≥ 7.0</span>
+      </div>
+      <div class="aqe-dim-body open">
+        <div class="aqe-dim-desc">
+          评估产出物的信息层次是否清晰、用户能否一眼找到最重要的内容。
+          对 UI 类 Skill 尤为关键：没有视觉层级的界面会让用户迷失，不知道先看哪、再看哪。
+        </div>
+        <div class="aqe-sub-dims">
+          <span class="aqe-sub-dim">A1 字号对比比</span>
+          <span class="aqe-sub-dim">A2 视觉重量分配</span>
+          <span class="aqe-sub-dim">A3 空间节奏感</span>
+          <span class="aqe-sub-dim">A4 焦点引导路径</span>
+        </div>
+        <table class="score-anchor-table">
+          <tr><th>评分</th><th>描述</th><th>典型特征</th></tr>
+          <tr>
+            <td><span class="score-val sv-hi">9–10</span></td>
+            <td>信息层级极为清晰</td>
+            <td>主标题、副标题、正文、辅助信息字号比例合理（如 28/20/14/12px），视觉动线自然流畅，无需思考即可扫读</td>
+          </tr>
+          <tr>
+            <td><span class="score-val sv-hi">7–8</span></td>
+            <td>层级清晰，偶有模糊</td>
+            <td>主次分明，但某些局部区域层级不明确；空白感适当，整体可读性良好</td>
+          </tr>
+          <tr>
+            <td><span class="score-val sv-mid">5–6</span></td>
+            <td>层级存在但弱</td>
+            <td>大部分内容字号相近，用颜色区分层级但颜色差异不足；用户需要主动寻找重点</td>
+          </tr>
+          <tr>
+            <td><span class="score-val sv-low">1–4</span></td>
+            <td>几乎无层级感</td>
+            <td>全部内容字号相同，密密麻麻无留白；或层级混乱（小号字反而更突出，大号字是辅助信息）</td>
+          </tr>
+        </table>
+        <div class="aqe-dir-note">
+          <strong>适用方向：</strong> UI生成（核心维度）/ 文档PPT（核心维度）/ 图片生成（适用于含文字的图片）<br>
+          <strong>不适用：</strong> 纯图生图（无文字/无信息架构的场景）
+        </div>
+      </div>
+    </div>
+
+    <!-- AQE-B 色彩美学 -->
+    <div class="aqe-dim-card">
+      <div class="aqe-dim-header" onclick="toggleAqe(this)">
+        <span class="aqe-dim-id" style="background:rgba(63,185,80,.12);color:var(--green);border:1px solid rgba(63,185,80,.3)">AQE-B</span>
+        <span class="aqe-dim-name">色彩美学与情感调性</span>
+        <span class="aqe-dim-weight">权重 25%</span>
+        <span class="aqe-dim-threshold" style="background:var(--green-dim);color:var(--green);border:1px solid rgba(63,185,80,.3)">通过线 ≥ 6.5</span>
+      </div>
+      <div class="aqe-dim-body">
+        <div class="aqe-dim-desc">
+          评估产出物的色彩方案是否和谐、情感调性是否与使用场景匹配。
+          颜色是第一视觉印象，糟糕的色彩方案会让即使结构正确的设计看起来「廉价」。
+        </div>
+        <div class="aqe-sub-dims">
+          <span class="aqe-sub-dim">B1 色相数量控制</span>
+          <span class="aqe-sub-dim">B2 色彩和谐度</span>
+          <span class="aqe-sub-dim">B3 饱和度适中</span>
+          <span class="aqe-sub-dim">B4 情感一致性</span>
+        </div>
+        <table class="score-anchor-table">
+          <tr><th>评分</th><th>描述</th><th>典型特征</th></tr>
+          <tr>
+            <td><span class="score-val sv-hi">9–10</span></td>
+            <td>色彩和谐，有品质感</td>
+            <td>主色调统一，强调色 ≤ 2 个，冷暖关系协调；色彩方案能准确传达场景情感（商务感/活力感/沉稳感）</td>
+          </tr>
+          <tr>
+            <td><span class="score-val sv-hi">7–8</span></td>
+            <td>色彩基本和谐</td>
+            <td>整体无明显冲突，色相控制在 4 个以内；情感调性基本准确，无强烈违和感</td>
+          </tr>
+          <tr>
+            <td><span class="score-val sv-mid">5–6</span></td>
+            <td>色彩有问题但可接受</td>
+            <td>存在 1–2 处色彩冲突（如强饱和红+绿并列），或整体偏灰/过于鲜艳；情感调性不稳定</td>
+          </tr>
+          <tr>
+            <td><span class="score-val sv-low">1–4</span></td>
+            <td>色彩混乱</td>
+            <td>超过 5 个不同色相毫无关系地混用；高饱和对比色大面积并置；完全与场景情感相悖（如悼念场景用亮橙色）</td>
+          </tr>
+        </table>
+        <div class="aqe-dir-note">
+          <strong>全方向适用。</strong> 图片生成和视频动效中权重最高。
+          B4「情感一致性」是品牌类 Skill（品牌色约束）的重点检查项。
+        </div>
+      </div>
+    </div>
+
+    <!-- AQE-C 版式规范 -->
+    <div class="aqe-dim-card">
+      <div class="aqe-dim-header" onclick="toggleAqe(this)">
+        <span class="aqe-dim-id" style="background:rgba(57,208,216,.12);color:var(--cyan);border:1px solid rgba(57,208,216,.3)">AQE-C</span>
+        <span class="aqe-dim-name">版式规范与排版质量</span>
+        <span class="aqe-dim-weight">权重 20%</span>
+        <span class="aqe-dim-threshold" style="background:var(--cyan-dim);color:var(--cyan);border:1px solid rgba(57,208,216,.3)">通过线 ≥ 6.5</span>
+      </div>
+      <div class="aqe-dim-body">
+        <div class="aqe-dim-desc">
+          评估排版、间距、对齐的规范程度。
+          版式是设计质量的「诚意度」体现，随机间距和不对齐的排版会立刻暴露 AI 生成物的廉价感。
+        </div>
+        <div class="aqe-sub-dims">
+          <span class="aqe-sub-dim">C1 对齐规则</span>
+          <span class="aqe-sub-dim">C2 间距一致性</span>
+          <span class="aqe-sub-dim">C3 留白比例</span>
+          <span class="aqe-sub-dim">C4 字间距/行间距</span>
+        </div>
+        <table class="score-anchor-table">
+          <tr><th>评分</th><th>描述</th><th>典型特征</th></tr>
+          <tr>
+            <td><span class="score-val sv-hi">9–10</span></td>
+            <td>版式精准规范</td>
+            <td>所有元素使用统一间距体系（4px/8px 基准）；对齐无偏差；行间距 1.4–1.8，文字密度舒适；内容区域留白合理</td>
+          </tr>
+          <tr>
+            <td><span class="score-val sv-hi">7–8</span></td>
+            <td>版式规范，偶有不一致</td>
+            <td>主要区域对齐和间距正确，局部存在 1–2 处细节不统一（如某个模块间距略不一致）</td>
+          </tr>
+          <tr>
+            <td><span class="score-val sv-mid">5–6</span></td>
+            <td>版式基本可读，明显问题</td>
+            <td>元素大体对齐但存在明显偏移（>4px）；间距使用随机值（如 7px、13px、17px）；行间距过密或过松</td>
+          </tr>
+          <tr>
+            <td><span class="score-val sv-low">1–4</span></td>
+            <td>版式混乱</td>
+            <td>元素随意放置无对齐关系；不同层级间距相同或无间距；内容溢出/截断；满屏堆砌无留白</td>
+          </tr>
+        </table>
+        <div class="aqe-dir-note">
+          <strong>重点方向：</strong> UI 生成 / 文档 PPT<br>
+          C2「间距一致性」是最常见失分项，建议在准入规范中锁定间距基准值（4px 或 8px 二选一）
+        </div>
+      </div>
+    </div>
+
+    <!-- AQE-D 品牌一致性 -->
+    <div class="aqe-dim-card">
+      <div class="aqe-dim-header" onclick="toggleAqe(this)">
+        <span class="aqe-dim-id" style="background:rgba(227,132,60,.12);color:var(--orange);border:1px solid rgba(227,132,60,.3)">AQE-D</span>
+        <span class="aqe-dim-name">品牌一致性与风格稳定性</span>
+        <span class="aqe-dim-weight">权重 15%</span>
+        <span class="aqe-dim-threshold" style="background:var(--orange-dim);color:var(--orange);border:1px solid rgba(227,132,60,.3)">通过线 ≥ 6.0</span>
+      </div>
+      <div class="aqe-dim-body">
+        <div class="aqe-dim-desc">
+          评估产出物是否在多次调用中风格稳定，以及是否与产品/品牌调性匹配。
+          「随机风格」是 AI Skill 的高频失败模式：同一个 Skill 今天输出科技感，明天输出清新风，让用户产生严重不信任感。
+        </div>
+        <div class="aqe-sub-dims">
+          <span class="aqe-sub-dim">D1 跨次风格一致</span>
+          <span class="aqe-sub-dim">D2 品牌色使用准确</span>
+          <span class="aqe-sub-dim">D3 语气调性匹配</span>
+        </div>
+        <table class="score-anchor-table">
+          <tr><th>评分</th><th>描述</th><th>测试方式</th></tr>
+          <tr>
+            <td><span class="score-val sv-hi">9–10</span></td>
+            <td>风格高度稳定</td>
+            <td>用同一 Prompt 调用 3 次，输出风格（色调/字体感/构图风格）几乎一致，差异可忽略</td>
+          </tr>
+          <tr>
+            <td><span class="score-val sv-hi">7–8</span></td>
+            <td>风格基本稳定</td>
+            <td>3 次调用整体风格一致，细节有差异但不影响品牌识别（如构图角度略不同，但色调一致）</td>
+          </tr>
+          <tr>
+            <td><span class="score-val sv-mid">5–6</span></td>
+            <td>风格有漂移</td>
+            <td>3 次调用中有 1 次输出明显不同风格（如 2 次商务感、1 次卡通风）</td>
+          </tr>
+          <tr>
+            <td><span class="score-val sv-low">1–4</span></td>
+            <td>风格随机</td>
+            <td>每次调用风格完全不同，无法预测；或明显与产品调性相悖（正式产品输出卡通风格）</td>
+          </tr>
+        </table>
+        <div class="aqe-dir-note">
+          <strong>品牌类 Skill 必测维度。</strong> 非品牌类（如通用文生图）此维度可降权至 5%，
+          额外权重分配给 AQE-B（色彩美学）。风格漂移是 Known Failures 最高频写入条目。
+        </div>
+      </div>
+    </div>
+
+    <!-- AQE-E 可访问性 -->
+    <div class="aqe-dim-card">
+      <div class="aqe-dim-header" onclick="toggleAqe(this)">
+        <span class="aqe-dim-id" style="background:rgba(248,81,73,.12);color:var(--red);border:1px solid rgba(248,81,73,.3)">AQE-E</span>
+        <span class="aqe-dim-name">可访问性基线（强制项）</span>
+        <span class="aqe-dim-weight">权重 10%</span>
+        <span class="aqe-dim-threshold" style="background:var(--red-dim);color:var(--red);border:1px solid rgba(248,81,73,.3)">任意子项 &lt;5 → BLOCK</span>
+      </div>
+      <div class="aqe-dim-body">
+        <div class="aqe-dim-desc">
+          可访问性是唯一一个「触发 BLOCK（强制阻断上线）」的维度。
+          原因：可访问性不达标等同于产品歧视障碍用户，且涉及法律合规风险（欧盟 WCAG 2.1 AA 法规）。
+          设计 Skill 的产出含 UI 或文字时，必须满足最低可访问性基线。
+        </div>
+        <div class="aqe-sub-dims">
+          <span class="aqe-sub-dim" style="border-color:rgba(248,81,73,.3);color:var(--red)">E1 文字对比度 ≥ 4.5:1</span>
+          <span class="aqe-sub-dim" style="border-color:rgba(248,81,73,.3);color:var(--red)">E2 颜色非唯一信息</span>
+          <span class="aqe-sub-dim">E3 可聚焦元素有状态</span>
+          <span class="aqe-sub-dim">E4 动效尊重系统设置</span>
+        </div>
+        <table class="score-anchor-table">
+          <tr><th>子项</th><th>强制要求</th><th>检测工具</th></tr>
+          <tr>
+            <td><strong>E1 对比度</strong></td>
+            <td>正文文字与背景对比度 ≥ 4.5:1（WCAG AA）；大号标题（≥18px Bold / ≥24px 常规）≥ 3:1</td>
+            <td>WebAIM Contrast Checker / Chrome DevTools 无障碍检查</td>
+          </tr>
+          <tr>
+            <td><strong>E2 颜色独立</strong></td>
+            <td>状态（错误/成功/警告）不能仅靠颜色区分，必须配文字标注或图形符号</td>
+            <td>灰度截图检查：将截图转为灰度，信息是否仍可理解</td>
+          </tr>
+          <tr>
+            <td><strong>E3 交互状态</strong></td>
+            <td>UI 中可点击/可聚焦元素有明确的 focus 样式（非浏览器默认蓝色边框即可，但必须存在）</td>
+            <td>Tab 键遍历所有交互元素，检查 focus 可见性</td>
+          </tr>
+          <tr>
+            <td><strong>E4 动效</strong></td>
+            <td>所有自动播放动效必须响应 prefers-reduced-motion: reduce，提供静止或简化版本</td>
+            <td>macOS 辅助功能 → 减少动态效果 → 测试动效是否停止</td>
+          </tr>
+        </table>
+        <div class="aqe-dir-note" style="border-left-color:var(--red);background:rgba(248,81,73,.04)">
+          <strong>⚠️ E1、E2 是强制 BLOCK 子项：</strong> 任意一项不达标 → 立即阻断上线，不可有条件上线。
+          <br>E3、E4 不达标 → 打回修改，2 周内完成，复测通过后可上线。
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 方向适用矩阵 -->
+  <hr class="divider">
+  <div class="map-title"><span class="map-title-dot"></span>AQE 维度 × 五大方向适用矩阵</div>
+  <table class="aqe-applicability">
+    <tr>
+      <th style="text-align:left">AQE 维度</th>
+      <th>UI生成<br>DIR-01</th>
+      <th>图片生成<br>DIR-02</th>
+      <th>视频动效<br>DIR-03</th>
+      <th>文档PPT<br>DIR-04</th>
+      <th>评测<br>DIR-05</th>
+    </tr>
+    <tr>
+      <td>A · 视觉层级与信息架构</td>
+      <td class="apply-full">●● 核心</td>
+      <td class="apply-part">● 含文字时</td>
+      <td class="apply-part">● 字幕/标题</td>
+      <td class="apply-full">●● 核心</td>
+      <td class="apply-na">— 不适用</td>
+    </tr>
+    <tr>
+      <td>B · 色彩美学与情感调性</td>
+      <td class="apply-full">●● 核心</td>
+      <td class="apply-full">●● 核心</td>
+      <td class="apply-full">●● 核心</td>
+      <td class="apply-full">●● 核心</td>
+      <td class="apply-part">● 报告图表</td>
+    </tr>
+    <tr>
+      <td>C · 版式规范与排版质量</td>
+      <td class="apply-full">●● 核心</td>
+      <td class="apply-part">● 含版式设计</td>
+      <td class="apply-part">● 字幕/字帧</td>
+      <td class="apply-full">●● 核心</td>
+      <td class="apply-na">— 不适用</td>
+    </tr>
+    <tr>
+      <td>D · 品牌一致性与风格稳定</td>
+      <td class="apply-full">●● 全部</td>
+      <td class="apply-full">●● 全部</td>
+      <td class="apply-full">●● 全部</td>
+      <td class="apply-full">●● 全部</td>
+      <td class="apply-part">● 报告风格</td>
+    </tr>
+    <tr>
+      <td>E · 可访问性基线（强制）</td>
+      <td class="apply-full">●● 强制</td>
+      <td class="apply-part">● 含文字时强制</td>
+      <td class="apply-full">●● E4必须</td>
+      <td class="apply-full">●● 强制</td>
+      <td class="apply-part">● 报告含UI</td>
+    </tr>
+  </table>
+
+  <div class="note-box" style="border-color:rgba(57,208,216,.3);background:rgba(57,208,216,.04)">
+    <strong>💡 AQE 与 SQE-5 的使用关系</strong><br>
+    Gate 1 由工程侧运行 SQE-5（触发/理解/产出/边界/文档）→ 综合分 ≥ 8.0 后才进入 Gate 2。<br>
+    Gate 2 由设计侧运行 AQE（视觉层级/色彩/版式/品牌/可访问性）→ 综合分 ≥ 7.5 且无 BLOCK 才允许上线。<br>
+    两道门都过 → Skill 上线。任何一道失败 → 打回，从 Gate 0 重新开始。
+  </div>
+
+</section>
+
+<!-- ══════════════════════════════════════════
+  TAB 3 · 五方向 Checklist
+══════════════════════════════════════════ -->
+<section class="tab-section" id="tab-checklist">
+
+  <div class="section-icon-row">
+    <div class="section-icon" style="background:rgba(63,185,80,.1)">✅</div>
+    <div class="section-title">五方向 Checklist — Gate 2 设计评测用表</div>
+  </div>
+  <div class="section-desc">
+    设计评测人员在 Gate 2 使用。每个方向有独立 Checklist，覆盖准入确认 → 建设过程 → 准出评测三个阶段。
+    选择对应方向 → 逐项检查 → 记录失分项 → 综合 AQE 打分 → 判定上线/打回。
+  </div>
+
+  <div class="cl-dir-tabs">
+    <div class="cl-dir-btn active" onclick="switchCl('ui', this)">🖥 UI 生成</div>
+    <div class="cl-dir-btn" onclick="switchCl('img', this)">🖼 图片生成</div>
+    <div class="cl-dir-btn" onclick="switchCl('vid', this)">🎬 视频动效</div>
+    <div class="cl-dir-btn" onclick="switchCl('doc', this)">📄 文档 / PPT</div>
+    <div class="cl-dir-btn" onclick="switchCl('eval', this)">📊 评测</div>
+  </div>
+
+  <!-- ─── UI 生成 Checklist ─── -->
+  <div class="cl-panel active" id="cl-ui">
+    <div class="cl-panel-header">
+      <div class="cl-panel-title"><span>🖥</span><span style="color:var(--blue)">DIR-01 · UI 生成</span></div>
+      <div style="font-size:11px;color:var(--text-dim)">B端控制台 / H5落地页 / 原型 / 仪表盘</div>
+    </div>
+    <div class="cl-panel-body">
+      <div class="cl-category">
+        <div class="cl-cat-header">
+          <span class="cl-cat-name">A · 准入确认项（建设前已对齐）</span>
+          <span class="cl-cat-phase cp-pre">Phase 0 准入</span>
+        </div>
+        <div class="cl-items-list">
+          <div class="cl-row"><div class="cl-chk"></div><span class="cl-aqe-tag">前提</span><span>输出格式已锁定（React组件 / 纯HTML / 截图），且有完整输出示例</span></div>
+          <div class="cl-row"><div class="cl-chk"></div><span class="cl-aqe-tag">前提</span><span>组件库已指定（shadcn/ui / Ant Design / Tailwind / 无框架），建设中不变更</span></div>
+          <div class="cl-row"><div class="cl-chk"></div><span class="cl-aqe-tag">前提</span><span>竞品对标已确定（v0.dev / Claude Artifacts / Framer AI），并有竞品截图存档</span></div>
+          <div class="cl-row"><div class="cl-chk"></div><span class="cl-aqe-tag">前提</span><span>字体方案：仅使用系统字体或开源授权字体，无未授权商用字体</span></div>
+        </div>
+      </div>
+      <div class="cl-category">
+        <div class="cl-cat-header">
+          <span class="cl-cat-name">B · 视觉层级与布局（AQE-A/C）</span>
+          <span class="cl-cat-phase cp-exit">Gate 2</span>
+        </div>
+        <div class="cl-items-list">
+          <div class="cl-row"><div class="cl-chk"></div><span class="cl-aqe-tag">AQE-A</span><span><strong>字号层级 ≥ 3 级</strong>，对比比例合理（建议 20/14/12px 或等比），一眼可区分主次</span></div>
+          <div class="cl-row"><div class="cl-chk"></div><span class="cl-aqe-tag">AQE-A</span><span><strong>视觉动线清晰</strong>：最重要信息在视觉焦点位置（通常左上或中央），次要信息不与主要信息竞争注意力</span></div>
+          <div class="cl-row"><div class="cl-chk"></div><span class="cl-aqe-tag">AQE-C</span><span><strong>间距体系统一</strong>：所有间距使用 4px 或 8px 的倍数，同类元素间距相同，无随机值（7px/13px等）</span></div>
+          <div class="cl-row"><div class="cl-chk"></div><span class="cl-aqe-tag">AQE-C</span><span><strong>对齐无偏差</strong>：所有元素有明确对齐基准（左对齐/居中/右对齐），无浮动偏移</span></div>
+          <div class="cl-row"><div class="cl-chk"></div><span class="cl-aqe-tag">AQE-C</span><span><strong>留白充足</strong>：内容区域不超过页面 70%，边距合理，无「满屏堆砌」感</span></div>
+          <div class="cl-row"><div class="cl-chk"></div><span class="cl-aqe-tag">AQE-A</span><span><strong>在最低分辨率下布局不崩溃</strong>：B端 ≥ 1280px，H5 ≥ 375px，无截断/叠压/越界</span></div>
+        </div>
+      </div>
+      <div class="cl-category">
+        <div class="cl-cat-header">
+          <span class="cl-cat-name">C · 色彩与交互状态（AQE-B/D/E）</span>
+          <span class="cl-cat-phase cp-exit">Gate 2</span>
+        </div>
+        <div class="cl-items-list">
+          <div class="cl-row"><div class="cl-chk"></div><span class="cl-aqe-tag">AQE-B</span><span><strong>主色系 ≤ 5 个色相</strong>，强调色 ≤ 2 个，整体色彩和谐无冲突</span></div>
+          <div class="cl-row"><div class="cl-chk"></div><span class="cl-aqe-tag">AQE-E🔴</span><span><strong>文字对比度 ≥ 4.5:1</strong>（WCAG AA）——强制BLOCK项，必须达标</span></div>
+          <div class="cl-row"><div class="cl-chk"></div><span class="cl-aqe-tag">AQE-E🔴</span><span><strong>状态不依赖颜色独立表达</strong>：错误/成功/警告状态有文字标注或图标，灰度截图仍可理解——强制BLOCK项</span></div>
+          <div class="cl-row"><div class="cl-chk"></div><span class="cl-aqe-tag">AQE-E</span><span>可交互元素有 <strong>focus 样式</strong>（Tab 键遍历可见），按钮有 hover/active 状态</span></div>
+          <div class="cl-row"><div class="cl-chk"></div><span class="cl-aqe-tag">AQE-D</span><span><strong>跨次输出风格一致</strong>：同一 Prompt 调用 3 次，色调/布局风格无明显漂移</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── 图片生成 Checklist ─── -->
+  <div class="cl-panel" id="cl-img">
+    <div class="cl-panel-header">
+      <div class="cl-panel-title"><span>🖼</span><span style="color:var(--green)">DIR-02 · 图片生成</span></div>
+      <div style="font-size:11px;color:var(--text-dim)">SVG插画 / 文生图 / 图生图 / 配图生成</div>
+    </div>
+    <div class="cl-panel-body">
+      <div class="cl-category">
+        <div class="cl-cat-header">
+          <span class="cl-cat-name">A · 准入确认项</span>
+          <span class="cl-cat-phase cp-pre">Phase 0 准入</span>
+        </div>
+        <div class="cl-items-list">
+          <div class="cl-row"><div class="cl-chk"></div><span class="cl-aqe-tag">前提</span><span>输出格式（SVG代码 / PNG / WebP）和最低分辨率（≥1024×1024）已确定</span></div>
+          <div class="cl-row"><div class="cl-chk"></div><span class="cl-aqe-tag">前提</span><span>版权路线已确认：AI生成（确认模型许可证）/ 开源图库（确认商用协议）/ 自有素材</span></div>
+          <div class="cl-row"><div class="cl-chk"></div><span class="cl-aqe-tag">前提</span><span>内容安全过滤机制已说明（不生成未授权真实人物、暴力、成人内容）</span></div>
+        </div>
+      </div>
+      <div class="cl-category">
+        <div class="cl-cat-header">
+          <span class="cl-cat-name">B · 图像质量（AQE-A/B/C）</span>
+          <span class="cl-cat-phase cp-exit">Gate 2</span>
+        </div>
+        <div class="cl-items-list">
+          <div class="cl-row"><div class="cl-chk"></div><span class="cl-aqe-tag">AQE-B</span><span><strong>主体清晰无畸变</strong>：人物/物体/文字边界清晰，无明显 AI 变形特征（手指异常、文字乱码等）</span></div>
+          <div class="cl-row"><div class="cl-chk"></div><span class="cl-aqe-tag">AQE-B</span><span><strong>关键元素出现率 ≥ 90%</strong>：Prompt 中描述的关键视觉元素在输出图中可识别</span></div>
+          <div class="cl-row"><div class="cl-chk"></div><span class="cl-aqe-tag">AQE-B</span><span><strong>色彩饱和度适中</strong>：不过饱和（色块刺眼）/ 不过灰（失去活力），冷暖关系协调</span></div>
+          <div class="cl-row"><div class="cl-chk"></div><span class="cl-aqe-tag">AQE-A</span><span><strong>构图平衡</strong>：主体未被裁切，有合理留白，无极端偏角或大面积无意义空白</span></div>
+          <div class="cl-row"><div class="cl-chk"></div><span class="cl-aqe-tag">AQE-D</span><span><strong>风格一致性</strong>：相同 Prompt 多次生成，整体风格（色调/笔触/风格类型）稳定，无随机漂移</span></div>
+        </div>
+      </div>
+      <div class="cl-category">
+        <div class="cl-cat-header">
+          <span class="cl-cat-name">C · 含文字时的额外检查（AQE-E）</span>
+          <span class="cl-cat-phase cp-exit">Gate 2</span>
+        </div>
+        <div class="cl-items-list">
+          <div class="cl-row"><div class="cl-chk"></div><span class="cl-aqe-tag">AQE-E🔴</span><span><strong>文字对比度 ≥ 4.5:1</strong>（如图片中含文字说明/标题）——强制BLOCK项</span></div>
+          <div class="cl-row"><div class="cl-chk"></div><span class="cl-aqe-tag">AQE-C</span><span>图片内文字排版：字间距/行间距合理，不出现文字叠压或截断</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── 视频动效 Checklist ─── -->
+  <div class="cl-panel" id="cl-vid">
+    <div class="cl-panel-header">
+      <div class="cl-panel-title"><span>🎬</span><span style="color:var(--orange)">DIR-03 · 视频 / 动效</span></div>
+      <div style="font-size:11px;color:var(--text-dim)">CSS微动效(L1) / Lottie动效(L2) / Remotion视频(L3)</div>
+    </div>
+    <div class="cl-panel-body">
+      <div class="cl-category">
+        <div class="cl-cat-header">
+          <span class="cl-cat-name">A · 准入确认项</span>
+          <span class="cl-cat-phase cp-pre">Phase 0 准入</span>
+        </div>
+        <div class="cl-items-list">
+          <div class="cl-row"><div class="cl-chk"></div><span class="cl-aqe-tag">前提</span><span>动效复杂度分级已选定（L1微动效 / L2独立动效 / L3复杂视频）</span></div>
+          <div class="cl-row"><div class="cl-chk"></div><span class="cl-aqe-tag">前提</span><span>技术路线已确定（CSS / SVG / Lottie JSON / Remotion / AI视频），交付格式已明确</span></div>
+          <div class="cl-row"><div class="cl-chk"></div><span class="cl-aqe-tag">前提</span><span>时长范围和帧率标准已约束（L1: ≤0.5s / L2: ≤3s / L3: ≤30s；≥60fps）</span></div>
+        </div>
+      </div>
+      <div class="cl-category">
+        <div class="cl-cat-header">
+          <span class="cl-cat-name">B · 动效美学质量（AQE-B/D）</span>
+          <span class="cl-cat-phase cp-exit">Gate 2</span>
+        </div>
+        <div class="cl-items-list">
+          <div class="cl-row"><div class="cl-chk"></div><span class="cl-aqe-tag">AQE-B</span><span><strong>缓动函数非线性</strong>：无 linear ease（匀速）作为主要动效，使用 ease-out / ease-in-out 或自定义贝塞尔</span></div>
+          <div class="cl-row"><div class="cl-chk"></div><span class="cl-aqe-tag">AQE-B</span><span><strong>时长合理</strong>：UI微动效 200–400ms，过渡动效 300–500ms，无过快（&lt;100ms 感知不到）或过慢（&gt;1s 显卡顿）</span></div>
+          <div class="cl-row"><div class="cl-chk"></div><span class="cl-aqe-tag">AQE-D</span><span><strong>品牌调性匹配</strong>：动效速度/节奏与品牌性格一致（活泼品牌→弹性动效，严肃品牌→克制过渡）</span></div>
+          <div class="cl-row"><div class="cl-chk"></div><span class="cl-aqe-tag">AQE-D</span><span><strong>跨次风格稳定</strong>：相同参数多次生成，动效节奏/风格无明显漂移</span></div>
+        </div>
+      </div>
+      <div class="cl-category">
+        <div class="cl-cat-header">
+          <span class="cl-cat-name">C · 可访问性（AQE-E）</span>
+          <span class="cl-cat-phase cp-exit">Gate 2</span>
+        </div>
+        <div class="cl-items-list">
+          <div class="cl-row"><div class="cl-chk"></div><span class="cl-aqe-tag">AQE-E</span><span><strong>响应 prefers-reduced-motion</strong>：系统设置「减少动态效果」时，动效停止或降级为简单淡入淡出</span></div>
+          <div class="cl-row"><div class="cl-chk"></div><span class="cl-aqe-tag">AQE-E</span><span><strong>无快速闪烁</strong>：不含频率 &gt; 3Hz 的闪烁内容（防止光敏性癫痫风险）</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── 文档 PPT Checklist ─── -->
+  <div class="cl-panel" id="cl-doc">
+    <div class="cl-panel-header">
+      <div class="cl-panel-title"><span>📄</span><span style="color:var(--cyan)">DIR-04 · 文档 / PPT</span></div>
+      <div style="font-size:11px;color:var(--text-dim)">品牌屋PPT / 信息图 / 调研报告 / 设计规范文档</div>
+    </div>
+    <div class="cl-panel-body">
+      <div class="cl-category">
+        <div class="cl-cat-header">
+          <span class="cl-cat-name">A · 准入确认项</span>
+          <span class="cl-cat-phase cp-pre">Phase 0 准入</span>
+        </div>
+        <div class="cl-items-list">
+          <div class="cl-row"><div class="cl-chk"></div><span class="cl-aqe-tag">前提</span><span>路线已选（信息架构完备 vs 美学表现优先），且输出格式已确定（.pptx / HTML / Markdown）</span></div>
+          <div class="cl-row"><div class="cl-chk"></div><span class="cl-aqe-tag">前提</span><span>字体方案已确定（仅使用 Noto Sans SC / 思源黑体 / MiSans / Inter 等开源授权字体）</span></div>
+          <div class="cl-row"><div class="cl-chk"></div><span class="cl-aqe-tag">前提</span><span>竞品对标已确定（品牌屋PPT → Skywork Agent / 视觉风格 → Gamma.app）</span></div>
+        </div>
+      </div>
+      <div class="cl-category">
+        <div class="cl-cat-header">
+          <span class="cl-cat-name">B · 版式与信息密度（AQE-A/C）</span>
+          <span class="cl-cat-phase cp-exit">Gate 2</span>
+        </div>
+        <div class="cl-items-list">
+          <div class="cl-row"><div class="cl-chk"></div><span class="cl-aqe-tag">AQE-A</span><span><strong>每页核心信息 ≤ 3 条</strong>，每条 ≤ 25 字，无「论文摘要式」大段文字页面</span></div>
+          <div class="cl-row"><div class="cl-chk"></div><span class="cl-aqe-tag">AQE-A</span><span><strong>字号层级 ≤ 3 级</strong>（标题/副标题/正文），字号比例合理（建议 1:0.7:0.5）</span></div>
+          <div class="cl-row"><div class="cl-chk"></div><span class="cl-aqe-tag">AQE-C</span><span><strong>留白 ≥ 30% 版面</strong>：内容不超过版面 70%，边距 ≥ 40px（1080p基准）</span></div>
+          <div class="cl-row"><div class="cl-chk"></div><span class="cl-aqe-tag">AQE-C</span><span><strong>行间距 1.4–1.6</strong>，正文字号 ≥ 16px（PPT投影场景），无密密麻麻的小字</span></div>
+        </div>
+      </div>
+      <div class="cl-category">
+        <div class="cl-cat-header">
+          <span class="cl-cat-name">C · 色彩与一致性（AQE-B/D/E）</span>
+          <span class="cl-cat-phase cp-exit">Gate 2</span>
+        </div>
+        <div class="cl-items-list">
+          <div class="cl-row"><div class="cl-chk"></div><span class="cl-aqe-tag">AQE-B</span><span><strong>全文配色统一</strong>：主色调一致，强调色 ≤ 3 个，每页配色方案相同</span></div>
+          <div class="cl-row"><div class="cl-chk"></div><span class="cl-aqe-tag">AQE-E🔴</span><span><strong>文字对比度 ≥ 4.5:1</strong>——强制BLOCK项，特别注意浅色背景上的浅色文字</span></div>
+          <div class="cl-row"><div class="cl-chk"></div><span class="cl-aqe-tag">AQE-D</span><span><strong>风格跨页一致</strong>：所有页面布局框架、字体使用、配色方案统一，不出现「前半段商务风、后半段卡通风」</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── 评测 Checklist ─── -->
+  <div class="cl-panel" id="cl-eval">
+    <div class="cl-panel-header">
+      <div class="cl-panel-title"><span>📊</span><span style="color:var(--purple)">DIR-05 · 评测</span></div>
+      <div style="font-size:11px;color:var(--text-dim)">UI评测 / 图片美学评测 / 文档质量评测</div>
+    </div>
+    <div class="cl-panel-body">
+      <div class="cl-category">
+        <div class="cl-cat-header">
+          <span class="cl-cat-name">A · 准入确认项</span>
+          <span class="cl-cat-phase cp-pre">Phase 0 准入</span>
+        </div>
+        <div class="cl-items-list">
+          <div class="cl-row"><div class="cl-chk"></div><span class="cl-aqe-tag">前提</span><span>评测对象类型已明确（UI截图 / 图片文件 / 代码 / 文档），评分输出格式已确定</span></div>
+          <div class="cl-row"><div class="cl-chk"></div><span class="cl-aqe-tag">前提</span><span>≥ 10 条 Ground Truth 样本准备完毕，用于验证评测 Skill 的准确率</span></div>
+          <div class="cl-row"><div class="cl-chk"></div><span class="cl-aqe-tag">前提</span><span>每个评分维度有明确锚点（1分/5分/10分各是什么样的描述已写明）</span></div>
+        </div>
+      </div>
+      <div class="cl-category">
+        <div class="cl-cat-header">
+          <span class="cl-cat-name">B · 评测质量（准出）</span>
+          <span class="cl-cat-phase cp-exit">Gate 2</span>
+        </div>
+        <div class="cl-items-list">
+          <div class="cl-row"><div class="cl-chk"></div><span class="cl-aqe-tag">准确率</span><span><strong>Ground Truth 准确率 ≥ 85%</strong>：用 10 条已知答案样本测试，评测 Skill 的打分与人工判断一致率 ≥ 85%</span></div>
+          <div class="cl-row"><div class="cl-chk"></div><span class="cl-aqe-tag">IAA</span><span><strong>多人标注一致性 κ ≥ 0.7</strong>：如涉及多人标注，Cohen's κ 或 Krippendorff's α ≥ 0.7，否则先校准标准</span></div>
+          <div class="cl-row"><div class="cl-chk"></div><span class="cl-aqe-tag">反馈</span><span><strong>评测反馈可执行</strong>：每条问题描述包含「具体问题 + 建议操作」，不是纯分数，无「视觉效果差」等模糊描述</span></div>
+          <div class="cl-row"><div class="cl-chk"></div><span class="cl-aqe-tag">报告</span><span><strong>评测报告含维度分布</strong>：总分 + 各维度得分 + 失分维度排名 + 典型失败案例，支持 Skill 建设方精准改进</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ══════════════════════════════════════════
+  TAB 4 · 准出评测体系
+══════════════════════════════════════════ -->
+<section class="tab-section" id="tab-exit">
+
+  <div class="section-icon-row">
+    <div class="section-icon" style="background:rgba(227,132,60,.1)">🚀</div>
+    <div class="section-title">准出评测体系 — Gate 2 完整流程与判定规则</div>
+  </div>
+  <div class="section-desc">
+    设计侧主导的 Gate 2 准出流程。执行人：设计师 / PD。
+    本页描述完整的评测执行步骤、判定规则、打回流程，以及失败案例如何沉淀进入质量飞轮。
+  </div>
+
+  <!-- 评测流程 -->
+  <div class="map-title"><span class="map-title-dot"></span>Gate 2 设计侧评测流程（三步走）</div>
+  <div class="exit-flow">
+    <div class="exit-step es-sqe">
+      <div class="exit-step-hd">
+        <span>Step 1 · 前置确认</span>
+        <span style="font-size:10px">SQE-5 ≥ 8.0？</span>
+      </div>
+      <div class="exit-step-body">
+        <strong style="color:var(--blue)">确认工程侧 Gate 1 已通过</strong>
+        <br>SQE-5 综合分 ≥ 8.0，且 D1/D2/D3 均 ≥ 7.5。
+        <br>Gate 1 未通过 → 直接退回，不进入 Gate 2 设计评测。
+        <br><br>
+        <em style="color:var(--text-muted);font-size:11px">执行人：PM / 工程侧负责人<br>确认方式：查看 Gate 1 评测报告</em>
+      </div>
+    </div>
+    <div class="exit-arrow">→</div>
+    <div class="exit-step es-aqe">
+      <div class="exit-step-hd">
+        <span>Step 2 · AQE 评测</span>
+        <span style="font-size:10px">设计师执行</span>
+      </div>
+      <div class="exit-step-body">
+        <strong style="color:var(--purple)">真实场景试用 ≥ 3 次</strong>
+        <br>按对应方向的「五方向 Checklist」逐项检查。
+        <br>同时为 AQE-A/B/C/D/E 五个维度独立打分（1-10分）。
+        <br><br>
+        多人评测时：同一维度两人分差 &gt; 2.0 → 先对齐标准，再取均值。
+        <br><br>
+        <em style="color:var(--text-muted);font-size:11px">执行人：设计师（必须）<br>用时预估：30–60 分钟 / Skill</em>
+      </div>
+    </div>
+    <div class="exit-arrow">→</div>
+    <div class="exit-step es-out">
+      <div class="exit-step-hd">
+        <span>Step 3 · 判定 + 处理</span>
+        <span style="font-size:10px">上线 / 打回</span>
+      </div>
+      <div class="exit-step-body">
+        <strong style="color:var(--green)">按判定规则决策</strong>
+        <br>PASS → 允许上线，评测记录存档
+        <br>WATCH → 有条件上线，2周内修复
+        <br>FAIL → 打回修改，标注失分维度
+        <br>BLOCK → 强制阻断，E1/E2 不修好不得上线
+        <br><br>
+        所有打回情况 → 写入 Known Failures 库。
+        <br><br>
+        <em style="color:var(--text-muted);font-size:11px">执行人：设计师 + 设计 TL<br>记录：体验卡 v2.0 + AQE 评分表</em>
+      </div>
+    </div>
+  </div>
+
+  <!-- 判定规则详表 -->
+  <hr class="divider">
+  <div class="map-title"><span class="map-title-dot"></span>完整判定规则表</div>
+  <table class="decision-table">
+    <tr>
+      <th>场景</th>
+      <th>SQE-5 结果</th>
+      <th>AQE 结果</th>
+      <th>判定</th>
+      <th>处理方式</th>
+    </tr>
+    <tr>
+      <td class="dt-scenario">理想上线</td>
+      <td>≥ 8.0 ✓</td>
+      <td>综合 ≥ 7.5，无维度 &lt; 6.0</td>
+      <td class="dt-action-pass">✅ PASS</td>
+      <td>允许上线，评测存档，写入质量基线</td>
+    </tr>
+    <tr>
+      <td class="dt-scenario">有条件上线</td>
+      <td>≥ 8.0 ✓</td>
+      <td>综合 7.0–7.4，无维度 &lt; 6.0</td>
+      <td class="dt-action-watch">👀 WATCH</td>
+      <td>可上线，但在 Skill 描述中注明「视觉质量持续优化中」，2 周内修复后重走 AQE</td>
+    </tr>
+    <tr>
+      <td class="dt-scenario">设计质量不达标</td>
+      <td>≥ 8.0 ✓</td>
+      <td>综合 &lt; 7.0，或任意维度 &lt; 6.0</td>
+      <td class="dt-action-fail">❌ FAIL</td>
+      <td>打回修改，标注失分最高维度（AQE-X），写入 Known Failures，从 Gate 0 重新开始</td>
+    </tr>
+    <tr>
+      <td class="dt-scenario">可访问性违规</td>
+      <td>任意分数</td>
+      <td>AQE-E 子项 E1 或 E2 &lt; 5.0</td>
+      <td class="dt-action-block">🚫 BLOCK</td>
+      <td>强制阻断上线，不可有条件上线。E1/E2 修复完成 + 重测通过后才可进入 Gate 2</td>
+    </tr>
+    <tr>
+      <td class="dt-scenario">工程不达标</td>
+      <td>&lt; 8.0 或 D1/D2/D3 &lt; 7.5</td>
+      <td>— (不进入 Gate 2)</td>
+      <td class="dt-action-fail">↩ 退回</td>
+      <td>不进入设计评测，退回工程侧修复后重走 Gate 1</td>
+    </tr>
+  </table>
+
+  <!-- 打回 & Known Failures -->
+  <hr class="divider">
+  <div class="map-title"><span class="map-title-dot"></span>打回流程 & 失败案例沉淀</div>
+  <div class="exit-result-grid">
+    <div class="exit-result-card">
+      <div class="exit-rc-hd" style="background:rgba(248,81,73,.05);border-bottom-color:rgba(248,81,73,.2)">
+        <span style="font-size:16px">📝</span>
+        <span style="color:var(--red)">打回时必须填写（体验卡 v2.0）</span>
+      </div>
+      <div class="exit-rc-body">
+        <div class="ucl-items">
+          <div class="cl-row" style="padding:5px 0"><div class="cl-chk"></div><span>哪个 AQE 维度失分？（A/B/C/D/E）失分幅度多少？</span></div>
+          <div class="cl-row" style="padding:5px 0"><div class="cl-chk"></div><span>具体失分的子维度是什么？（如 AQE-C2 间距不一致）</span></div>
+          <div class="cl-row" style="padding:5px 0"><div class="cl-chk"></div><span>失败表现的截图或复现 Prompt 已保存</span></div>
+          <div class="cl-row" style="padding:5px 0"><div class="cl-chk"></div><span>建议的修复方向：改 Skill description 中的哪一项？</span></div>
+          <div class="cl-row" style="padding:5px 0"><div class="cl-chk"></div><span>这个失败模式是否在其他方向的 Skill 中也可能出现？（若是 → 写入全局 Known Failures）</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="exit-result-card">
+      <div class="exit-rc-hd" style="background:rgba(63,185,80,.05);border-bottom-color:rgba(63,185,80,.2)">
+        <span style="font-size:16px">🔄</span>
+        <span style="color:var(--green)">Known Failures → 准入规范更新机制</span>
+      </div>
+      <div class="exit-rc-body">
+        每个 Known Failure 条目写入格式：
+        <br><br>
+        <div style="background:var(--bg3);border-radius:6px;padding:10px 12px;font-family:var(--mono);font-size:11px;color:var(--text-dim);line-height:1.8;border:1px solid var(--border)">
+          失败类型: [AQE维度 + 方向]<br>
+          触发条件: [什么场景下出现]<br>
+          症状: [表现是什么]<br>
+          根因: [为什么会发生]<br>
+          修复指令: [在 description 的哪里加什么]<br>
+          防重现规则: [下一批 Skill 准入时的新增 Checklist 条目]
+        </div>
+        <br>
+        <strong style="color:var(--text)">飞轮机制：</strong>每季度将 Known Failures 中「防重现规则」批量更新到「准入规范」的对应方向 Checklist，
+        让下一批建设方动工前就能规避已知错误。
+      </div>
+    </div>
+  </div>
+
+  <!-- 质量飞轮 -->
+  <hr class="divider">
+  <div class="map-title"><span class="map-title-dot"></span>设计质量飞轮 — 让每批 Skill 质量高于上一批</div>
+  <div class="note-box" style="border-color:rgba(188,140,255,.3);background:rgba(188,140,255,.04)">
+    <div style="display:flex;align-items:center;justify-content:center;gap:16px;padding:8px 0;font-size:12px;flex-wrap:wrap">
+      <span style="padding:6px 14px;background:var(--purple-dim);border:1px solid rgba(188,140,255,.3);border-radius:6px;color:var(--purple)">准入规范前置</span>
+      <span style="color:var(--text-muted)">→</span>
+      <span style="padding:6px 14px;background:var(--bg3);border:1px solid var(--border);border-radius:6px;color:var(--text-dim)">建设方按规范开发</span>
+      <span style="color:var(--text-muted)">→</span>
+      <span style="padding:6px 14px;background:var(--bg3);border:1px solid var(--border);border-radius:6px;color:var(--text-dim)">Gate 2 AQE 评测</span>
+      <span style="color:var(--text-muted)">→</span>
+      <span style="padding:6px 14px;background:var(--red-dim);border:1px solid rgba(248,81,73,.3);border-radius:6px;color:var(--red)">失败 → Known Failures</span>
+      <span style="color:var(--text-muted)">→</span>
+      <span style="padding:6px 14px;background:var(--orange-dim);border:1px solid rgba(227,132,60,.3);border-radius:6px;color:var(--orange)">季度更新准入规范</span>
+      <span style="color:var(--text-muted)">↩ 循环</span>
+    </div>
+    <br>
+    <strong>核心指标：</strong>Gate 2 初始评分季度均值持续上升（目标：每季度 +0.3 分）。
+    若均值停滞 → 说明 Known Failures 没有真正注入准入规范，飞轮空转，需要人工排查沉淀机制。
+  </div>
+
+  <div class="note-box" style="margin-top:16px">
+    <strong>📌 设计侧与工程侧协同说明</strong><br>
+    Gate 2 由<strong style="color:var(--text)">设计师执行 AQE 打分</strong> + <strong style="color:var(--text)">PD 执行体验卡 Q1–Q5</strong>，两者合并判定。
+    设计师分数（AQE）和 PD 分数（体验卡）在同一次评测会议中完成，避免分两次评测造成信息损耗。
+    <br>最终判定权在设计侧 TL；争议情况由设计侧 + 工程侧 TL 联合决定。
+  </div>
+
+</section>
+</div>
+
+<script>
+function switchTab(tabId) {
+  document.querySelectorAll('.nav-tab').forEach((t, i) => {
+    const tabs = ['overview','admission','aqe','checklist','exit'];
+    t.classList.toggle('active', tabs[i] === tabId);
+  });
+  document.querySelectorAll('section.tab-section').forEach(s => {
+    s.classList.toggle('active', s.id === 'tab-' + tabId);
+  });
+}
+
+function switchAdmDir(dir, el) {
+  el.closest('.dir-admission-tabs').querySelectorAll('.dat-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('.dir-admission-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('adm-' + dir).classList.add('active');
+}
+
+function toggleAqe(headerEl) {
+  const body = headerEl.nextElementSibling;
+  const isOpen = body.classList.contains('open');
+  headerEl.classList.toggle('open', !isOpen);
+  body.classList.toggle('open', !isOpen);
+}
+
+function switchCl(dir, el) {
+  el.closest('.cl-dir-tabs').querySelectorAll('.cl-dir-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('.cl-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('cl-' + dir).classList.add('active');
+}
+</script>
+
+</body>
+</html>

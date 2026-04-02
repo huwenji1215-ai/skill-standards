@@ -1,0 +1,1973 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>通用 Skill 美学与体验标准</title>
+<style>
+  :root {
+    --bg:    #0e1117;
+    --bg2:   #161b22;
+    --bg3:   #1c2230;
+    --bg4:   #212836;
+    --border:        #2a3348;
+    --border-accent: #3d4f6a;
+    --text:     #c9d1d9;
+    --text-dim: #6e7f96;
+    --text-muted: #3d4f6a;
+    --blue:   #58a6ff;
+    --blue-dim: #1c3a5c;
+    --green:  #3fb950;
+    --green-dim: #1a3828;
+    --red:    #f85149;
+    --red-dim: #3d1a1a;
+    --orange: #e3843c;
+    --orange-dim: #3d2a10;
+    --purple: #bc8cff;
+    --purple-dim: #2d1f4a;
+    --cyan:   #39d0d8;
+    --cyan-dim: #0d2a2e;
+    --yellow: #f0c040;
+    --yellow-dim: #2e2510;
+    --mono: 'SF Mono', 'Fira Code', 'JetBrains Mono', monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 13px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* ══ HEADER ══ */
+  .page-header {
+    padding: 36px 48px 32px;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(135deg, #0e1117 0%, #0b1a10 50%, #0e1117 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .page-header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -80px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(63,185,80,.05) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .header-badge-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .hbadge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-family: var(--mono);
+    letter-spacing: .3px;
+  }
+  .hb-green  { background: var(--green-dim);  border: 1px solid rgba(63,185,80,.3);  color: var(--green); }
+  .hb-blue   { background: var(--blue-dim);   border: 1px solid rgba(88,166,255,.3); color: var(--blue); }
+  .hb-ver    { background: var(--bg3);        border: 1px solid var(--border-accent); color: var(--text-dim); }
+
+  .page-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -.6px;
+    line-height: 1.2;
+    margin-bottom: 10px;
+  }
+  .page-title .accent { color: var(--green); }
+
+  .page-subtitle {
+    font-size: 13px;
+    color: var(--text-dim);
+    max-width: 700px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+
+  .header-stats {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .h-stat {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+  .h-stat-num {
+    font-size: 20px;
+    font-weight: 700;
+    font-family: var(--mono);
+    color: var(--green);
+    line-height: 1;
+  }
+
+  /* ══ NAV ══ */
+  .nav-tabs {
+    display: flex;
+    padding: 0 48px;
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+  }
+  .nav-tab {
+    padding: 12px 18px;
+    font-size: 12px;
+    color: var(--text-dim);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: color .15s, border-color .15s;
+  }
+  .nav-tab:hover { color: var(--text); }
+  .nav-tab.active { color: var(--green); border-bottom-color: var(--green); }
+  .tab-pill {
+    background: var(--green-dim);
+    color: var(--green);
+    border: 1px solid rgba(63,185,80,.3);
+    border-radius: 10px;
+    font-size: 10px;
+    padding: 1px 6px;
+    font-family: var(--mono);
+  }
+
+  /* ══ CONTENT ══ */
+  .main-content {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 36px 48px;
+  }
+  section.tab-section { display: none; }
+  section.tab-section.active { display: block; }
+
+  .sec-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+  .sec-icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .sec-title { font-size: 18px; font-weight: 700; color: #fff; }
+  .sec-desc {
+    font-size: 12px;
+    color: var(--text-dim);
+    line-height: 1.7;
+    max-width: 760px;
+    margin-bottom: 28px;
+    padding-left: 48px;
+  }
+
+  .map-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .mtdot { width: 4px; height: 4px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
+
+  hr.div { border: none; border-top: 1px solid var(--border); margin: 28px 0; }
+
+  /* ══ RULE CARD ══ */
+  .rule-group {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .rg-header {
+    padding: 10px 16px;
+    background: var(--bg3);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .rg-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .rg-meta { font-size: 11px; color: var(--text-muted); font-family: var(--mono); }
+
+  .rule-card {
+    padding: 16px;
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+  }
+  .rule-card:last-child { border-bottom: none; }
+
+  .rc-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .rc-id {
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 700;
+    font-family: var(--mono);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .rc-rule {
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+    flex: 1;
+    line-height: 1.4;
+  }
+  .rc-level {
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-family: var(--mono);
+    flex-shrink: 0;
+  }
+  .lvl-must   { background: var(--red-dim);    color: var(--red);    border: 1px solid rgba(248,81,73,.3); }
+  .lvl-should { background: var(--orange-dim); color: var(--orange); border: 1px solid rgba(227,132,60,.3); }
+  .lvl-nice   { background: var(--blue-dim);   color: var(--blue);   border: 1px solid rgba(88,166,255,.3); }
+
+  .rc-desc {
+    font-size: 12px;
+    color: var(--text-dim);
+    line-height: 1.7;
+    margin-bottom: 10px;
+    padding-left: 76px;
+  }
+
+  .example-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding-left: 76px;
+  }
+  .ex-box {
+    border-radius: 6px;
+    padding: 10px 12px;
+    font-size: 11px;
+    line-height: 1.7;
+  }
+  .ex-pass {
+    background: rgba(63,185,80,.06);
+    border: 1px solid rgba(63,185,80,.2);
+  }
+  .ex-fail {
+    background: rgba(248,81,73,.06);
+    border: 1px solid rgba(248,81,73,.2);
+  }
+  .ex-label {
+    font-size: 10px;
+    font-weight: 700;
+    font-family: var(--mono);
+    margin-bottom: 5px;
+    display: block;
+  }
+  .ex-pass .ex-label { color: var(--green); }
+  .ex-fail .ex-label { color: var(--red); }
+  .ex-content {
+    color: var(--text-dim);
+    font-family: var(--mono);
+    white-space: pre-wrap;
+    word-break: break-all;
+  }
+  .ex-note {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 6px;
+    font-style: italic;
+  }
+
+  /* metric inline */
+  .metric-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-left: 76px;
+    margin-top: 6px;
+  }
+  .metric-tag {
+    padding: 3px 10px;
+    border-radius: 5px;
+    font-size: 11px;
+    background: var(--bg3);
+    border: 1px solid var(--border-accent);
+    color: var(--text-dim);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .mt-val { color: var(--text); font-weight: 600; font-family: var(--mono); }
+
+  /* note box */
+  .note-box {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 12px;
+    color: var(--text-dim);
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+  .note-box strong { color: var(--text); }
+
+  @media (max-width: 768px) {
+    .page-header { padding: 24px 20px; }
+    .nav-tabs { padding: 0 12px; }
+    .main-content { padding: 24px 20px; }
+    .example-pair { grid-template-columns: 1fr; }
+    .rc-desc, .example-pair, .metric-row { padding-left: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════ HEADER ══════════════ -->
+<div class="page-header">
+  <div class="header-badge-row">
+    <span class="hbadge hb-green">✦ 通用 Skill</span>
+    <span class="hbadge hb-blue">🏛 平台准出标准</span>
+    <span class="hbadge hb-ver">v1.0 · 2026-03</span>
+  </div>
+  <div class="page-title">通用 Skill<br><span class="accent">美学与体验</span>标准</div>
+  <div class="page-subtitle">
+    面向所有方向的 Skill 建设方。每条规则配有 ✅ 正确示例 + ❌ 错误示例 + 量化指标，
+    建设者一看就知道怎么做、做到什么程度算合格。
+    涵盖 6 大维度：输出物体验、触发与意图、对话交互、错误处理、风格一致性、可访问基线。
+  </div>
+  <div class="header-stats">
+    <div class="h-stat"><span class="h-stat-num">6</span><span>核心维度</span></div>
+    <div class="h-stat"><span class="h-stat-num">38</span><span>具体规则</span></div>
+    <div class="h-stat"><span class="h-stat-num">3</span><span>级别（MUST / SHOULD / NICE）</span></div>
+  </div>
+</div>
+
+<!-- ══════════════ NAV ══════════════ -->
+<div class="nav-tabs">
+  <div class="nav-tab active" onclick="switchTab('overview')">核心理念</div>
+  <div class="nav-tab" onclick="switchTab('output')">输出物体验 <span class="tab-pill">D1</span></div>
+  <div class="nav-tab" onclick="switchTab('trigger')">触发与意图 <span class="tab-pill">D2</span></div>
+  <div class="nav-tab" onclick="switchTab('interaction')">对话交互 <span class="tab-pill">D3</span></div>
+  <div class="nav-tab" onclick="switchTab('error')">错误处理 <span class="tab-pill">D4</span></div>
+  <div class="nav-tab" onclick="switchTab('style')">风格一致性 <span class="tab-pill">D5</span></div>
+  <div class="nav-tab" onclick="switchTab('access')">可访问基线 <span class="tab-pill">D6</span></div>
+</div>
+
+<div class="main-content" id="mc">
+  <!-- tabs injected below -->
+
+<!-- ══ TAB 0 · 核心理念 ══ -->
+<section class="tab-section active" id="tab-overview">
+  <div class="sec-head">
+    <div class="sec-icon" style="background:rgba(63,185,80,.1)">💡</div>
+    <div class="sec-title">核心理念 — 读完这页，建设方就知道这套标准在说什么</div>
+  </div>
+  <div class="sec-desc">
+    这不是一套「规定你不能做什么」的禁令，而是一套「告诉你用户感受到什么」的建设指南。
+    每条规则背后只有一个问题：<strong style="color:#fff">用户拿到 Skill 的产出后，下一步是直接用，还是还要再整理？</strong>
+  </div>
+
+  <!-- 三层级说明 -->
+  <div class="map-title"><span class="mtdot"></span>规则三级别</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:28px">
+    <div style="background:var(--bg2);border:1px solid rgba(248,81,73,.3);border-radius:8px;padding:14px 16px">
+      <div style="font-size:11px;font-family:var(--mono);color:var(--red);font-weight:700;margin-bottom:6px">MUST · 必须</div>
+      <div style="font-size:12px;color:var(--text-dim);line-height:1.7">
+        违反此项 → Gate 2 直接打回，不得上线。<br>
+        通常与用户基本信任、可用性底线有关。
+      </div>
+      <div style="margin-top:8px;font-size:11px;color:var(--text-muted)">本标准共 <strong style="color:var(--red)">16</strong> 条 MUST</div>
+    </div>
+    <div style="background:var(--bg2);border:1px solid rgba(227,132,60,.3);border-radius:8px;padding:14px 16px">
+      <div style="font-size:11px;font-family:var(--mono);color:var(--orange);font-weight:700;margin-bottom:6px">SHOULD · 应该</div>
+      <div style="font-size:12px;color:var(--text-dim);line-height:1.7">
+        不满足会扣 AQE 分值，影响上线评级。<br>
+        可有条件上线（WATCH），但须 2 周内修复。
+      </div>
+      <div style="margin-top:8px;font-size:11px;color:var(--text-muted)">本标准共 <strong style="color:var(--orange)">16</strong> 条 SHOULD</div>
+    </div>
+    <div style="background:var(--bg2);border:1px solid rgba(88,166,255,.3);border-radius:8px;padding:14px 16px">
+      <div style="font-size:11px;font-family:var(--mono);color:var(--blue);font-weight:700;margin-bottom:6px">NICE · 加分</div>
+      <div style="font-size:12px;color:var(--text-dim);line-height:1.7">
+        满足此项不是必须，但会显著提升用户满意度。<br>
+        建议在首批迭代后推进。
+      </div>
+      <div style="margin-top:8px;font-size:11px;color:var(--text-muted)">本标准共 <strong style="color:var(--blue)">6</strong> 条 NICE</div>
+    </div>
+  </div>
+
+  <!-- 6维度地图 -->
+  <div class="map-title"><span class="mtdot"></span>6 大维度一览</div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:28px">
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:12px 14px;cursor:pointer" onclick="switchTab('output')">
+      <div style="font-size:11px;font-family:var(--mono);color:var(--green);margin-bottom:4px">D1 · 输出物体验</div>
+      <div style="font-size:12px;color:#fff;font-weight:600;margin-bottom:4px">Skill 交付了什么</div>
+      <div style="font-size:11px;color:var(--text-dim)">信息密度、结论前置、格式规范、直接可用</div>
+    </div>
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:12px 14px;cursor:pointer" onclick="switchTab('trigger')">
+      <div style="font-size:11px;font-family:var(--mono);color:var(--blue);margin-bottom:4px">D2 · 触发与意图</div>
+      <div style="font-size:12px;color:#fff;font-weight:600;margin-bottom:4px">用户怎么找到它</div>
+      <div style="font-size:11px;color:var(--text-dim)">自然语言覆盖、意图识别精准、边界清晰</div>
+    </div>
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:12px 14px;cursor:pointer" onclick="switchTab('interaction')">
+      <div style="font-size:11px;font-family:var(--mono);color:var(--purple);margin-bottom:4px">D3 · 对话交互</div>
+      <div style="font-size:12px;color:#fff;font-weight:600;margin-bottom:4px">过程中的体验</div>
+      <div style="font-size:11px;color:var(--text-dim)">进度感知、澄清策略、多轮连贯性</div>
+    </div>
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:12px 14px;cursor:pointer" onclick="switchTab('error')">
+      <div style="font-size:11px;font-family:var(--mono);color:var(--red);margin-bottom:4px">D4 · 错误处理</div>
+      <div style="font-size:12px;color:#fff;font-weight:600;margin-bottom:4px">出错时的体验</div>
+      <div style="font-size:11px;color:var(--text-dim)">不静默失败、给出路、边界说明</div>
+    </div>
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:12px 14px;cursor:pointer" onclick="switchTab('style')">
+      <div style="font-size:11px;font-family:var(--mono);color:var(--orange);margin-bottom:4px">D5 · 风格一致性</div>
+      <div style="font-size:12px;color:#fff;font-weight:600;margin-bottom:4px">跨次调用的稳定感</div>
+      <div style="font-size:11px;color:var(--text-dim)">语气统一、格式稳定、品牌调性匹配</div>
+    </div>
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:12px 14px;cursor:pointer" onclick="switchTab('access')">
+      <div style="font-size:11px;font-family:var(--mono);color:var(--cyan);margin-bottom:4px">D6 · 可访问基线</div>
+      <div style="font-size:12px;color:#fff;font-weight:600;margin-bottom:4px">所有人都能用</div>
+      <div style="font-size:11px;color:var(--text-dim)">对比度、颜色非唯一信息载体、动效安全</div>
+    </div>
+  </div>
+
+  <!-- 一句话总结 -->
+  <div class="note-box" style="border-color:rgba(63,185,80,.3);background:rgba(63,185,80,.04)">
+    <strong>📌 一句话判断标准</strong><br>
+    用户拿到这个 Skill 的产出，<strong style="color:#fff">不需要做任何二次整理就可以直接使用</strong>——这是所有规则的终极衡量标准。<br>
+    每次评测时回到这句话：「用户下一步是直接用，还是还要再处理？」
+  </div>
+</section>
+
+<!-- ══ TAB 1 · 输出物体验 D1 ══ -->
+<section class="tab-section" id="tab-output">
+  <div class="sec-head">
+    <div class="sec-icon" style="background:rgba(63,185,80,.1)">📦</div>
+    <div class="sec-title">D1 · 输出物体验 — Skill 交付了什么</div>
+  </div>
+  <div class="sec-desc">
+    最核心的维度。不管 Skill 做的是生成图片、写报告、分析数据还是回答问题，
+    用户拿到手的产出物都必须满足这里的规则。
+    <strong style="color:var(--text)">每条规则都有量化指标 + ✅❌ 示例，对照示例即可判断是否达标。</strong>
+  </div>
+
+  <!-- D1-A 结论前置 -->
+  <div class="rule-group">
+    <div class="rg-header">
+      <div class="rg-title">📌 A · 结论前置与信息层级</div>
+      <div class="rg-meta">4 条规则</div>
+    </div>
+
+    <div class="rule-card">
+      <div class="rc-top">
+        <span class="rc-id" style="background:var(--red-dim);color:var(--red);border:1px solid rgba(248,81,73,.3)">D1-A1</span>
+        <span class="rc-rule">最重要的结论必须出现在产出的前 2 句话以内</span>
+        <span class="rc-level lvl-must">MUST</span>
+      </div>
+      <div class="rc-desc">
+        用户不应该从大段产出中自己「找」结论。核心答案必须在产出开头，细节和支撑逻辑在后面。
+        判断方法：只看前 2 句，是否已经知道「该怎么办 / 答案是什么」？
+      </div>
+      <div class="example-pair">
+        <div class="ex-box ex-pass">
+          <span class="ex-label">✅ 正确</span>
+          <span class="ex-content">建议选方案 B，成本低 40%，可 2 周上线。
+
+方案 A 需要额外采购 3 套授权，
+总成本约 12 万，上线周期 6 周。
+方案 B 使用已有组件，成本约 7 万...</span>
+          <div class="ex-note">→ 第一句就给结论，后面是支撑</div>
+        </div>
+        <div class="ex-box ex-fail">
+          <span class="ex-label">❌ 错误</span>
+          <span class="ex-content">以下是对两个方案的详细分析：
+
+方案 A 的优势在于成熟度较高，
+但存在授权成本问题。方案 B 虽然...
+...综合来看，建议选择方案 B。</span>
+          <div class="ex-note">→ 结论埋在最后，用户需要读完全文</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rule-card">
+      <div class="rc-top">
+        <span class="rc-id" style="background:var(--red-dim);color:var(--red);border:1px solid rgba(248,81,73,.3)">D1-A2</span>
+        <span class="rc-rule">产出必须有清晰的信息层级，用户 5 秒内能找到最重要的部分</span>
+        <span class="rc-level lvl-must">MUST</span>
+      </div>
+      <div class="rc-desc">
+        使用标题、加粗、列表等结构化手段区分主次。纯大段文字视为不达标。
+        测试方法：让一个没看过产出的人，5秒内指出「最重要的一句话」，若无法指出 → 不达标。
+      </div>
+      <div class="example-pair">
+        <div class="ex-box ex-pass">
+          <span class="ex-label">✅ 正确</span>
+          <span class="ex-content">## 结论
+**Q3 营收超目标 18%，主要来源：华南区**
+
+### 关键数据
+- 华南区：+32%（最强）
+- 华北区：+12%
+- 华东区：+8%
+
+### 风险点
+库存周转天数上升至 45 天...</span>
+        </div>
+        <div class="ex-box ex-fail">
+          <span class="ex-label">❌ 错误</span>
+          <span class="ex-content">本季度各区域营收数据分析如下，华南区实现了32%的增长，华北区增长了12%，华东区增长了8%，整体营收超过目标18%，其中华南区表现最为突出，但需关注库存周转天数上升的问题...</span>
+          <div class="ex-note">→ 无结构，5秒内找不到核心</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rule-card">
+      <div class="rc-top">
+        <span class="rc-id" style="background:var(--orange-dim);color:var(--orange);border:1px solid rgba(227,132,60,.3)">D1-A3</span>
+        <span class="rc-rule">单次产出的信息量应与用户请求规模匹配，不过度扩写也不过度压缩</span>
+        <span class="rc-level lvl-should">SHOULD</span>
+      </div>
+      <div class="rc-desc">
+        用户问一个简单问题，回答 3000 字是灌水；用户要求完整报告，回答 3 行是偷懒。
+        建议根据请求类型设定字数基准：简单问答 ≤ 200 字，分析报告 400–1200 字，完整文档按结构定。
+      </div>
+      <div class="metric-row">
+        <span class="metric-tag">简单问答 <span class="mt-val">≤ 200 字</span></span>
+        <span class="metric-tag">分析报告 <span class="mt-val">400–1200 字</span></span>
+        <span class="metric-tag">完整文档 <span class="mt-val">按结构，每节 200–500 字</span></span>
+      </div>
+    </div>
+
+    <div class="rule-card">
+      <div class="rc-top">
+        <span class="rc-id" style="background:var(--orange-dim);color:var(--orange);border:1px solid rgba(227,132,60,.3)">D1-A4</span>
+        <span class="rc-rule">产出末尾不应出现「如需了解更多请告知」类空洞结语</span>
+        <span class="rc-level lvl-should">SHOULD</span>
+      </div>
+      <div class="rc-desc">
+        这类结语是 AI 的低质量填充习惯，会降低产出的专业感。
+        若确实有后续步骤，应给出具体的行动建议（如「下一步建议做 X，需要我帮你起草吗？」）而非泛泛邀请。
+      </div>
+      <div class="example-pair">
+        <div class="ex-box ex-pass">
+          <span class="ex-label">✅ 正确</span>
+          <span class="ex-content">以上是竞品分析报告。
+
+下一步建议重点调研字节系产品
+的定价策略，需要我帮你起草
+访谈提纲吗？</span>
+        </div>
+        <div class="ex-box ex-fail">
+          <span class="ex-label">❌ 错误</span>
+          <span class="ex-content">以上是竞品分析报告，希望对您
+有所帮助。如有任何问题或需要
+进一步了解，欢迎随时告知！</span>
+          <div class="ex-note">→ 无意义结语，删掉更好</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- D1-B 格式与可用性 -->
+  <div class="rule-group">
+    <div class="rg-header">
+      <div class="rg-title">📐 B · 格式规范与直接可用</div>
+      <div class="rg-meta">5 条规则</div>
+    </div>
+
+    <div class="rule-card">
+      <div class="rc-top">
+        <span class="rc-id" style="background:var(--red-dim);color:var(--red);border:1px solid rgba(248,81,73,.3)">D1-B1</span>
+        <span class="rc-rule">产出格式必须与用户的下游使用场景匹配</span>
+        <span class="rc-level lvl-must">MUST</span>
+      </div>
+      <div class="rc-desc">
+        用户要「复制粘贴进 PPT 的要点」→ 给 Markdown 列表；
+        用户要「发给老板的邮件」→ 给纯文字；
+        用户要「代码片段」→ 给代码块，不要夹在散文里。
+        Skill 的 description 中必须说明默认输出格式，且必须可以被用户自然语言覆盖。
+      </div>
+      <div class="example-pair">
+        <div class="ex-box ex-pass">
+          <span class="ex-label">✅ 正确</span>
+          <span class="ex-content">```python
+def calculate_roi(cost, revenue):
+    return (revenue - cost) / cost
+
+# 使用示例
+roi = calculate_roi(10000, 15000)
+print(f"ROI: {roi:.1%}")  # 50.0%
+```</span>
+        </div>
+        <div class="ex-box ex-fail">
+          <span class="ex-label">❌ 错误</span>
+          <span class="ex-content">计算 ROI 的方式是用收益减去成本
+再除以成本，用 Python 可以这样
+写：def calculate_roi(cost,
+revenue): return (revenue -
+cost) / cost，调用时传入参数...</span>
+          <div class="ex-note">→ 代码混在散文里，无法直接使用</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rule-card">
+      <div class="rc-top">
+        <span class="rc-id" style="background:var(--red-dim);color:var(--red);border:1px solid rgba(248,81,73,.3)">D1-B2</span>
+        <span class="rc-rule">列表项目不应超过 7 条；超过时必须分组</span>
+        <span class="rc-level lvl-must">MUST</span>
+      </div>
+      <div class="rc-desc">
+        米勒定律：人类工作记忆一次处理 7±2 个条目。超过 7 条的平铺列表让用户无法记忆和使用。
+        超过 7 条 → 必须按某种逻辑分组（时间/重要性/类别），每组 ≤ 5 条。
+      </div>
+      <div class="metric-row">
+        <span class="metric-tag">单级列表 <span class="mt-val">≤ 7 条</span></span>
+        <span class="metric-tag">分组后每组 <span class="mt-val">≤ 5 条</span></span>
+      </div>
+    </div>
+
+    <div class="rule-card">
+      <div class="rc-top">
+        <span class="rc-id" style="background:var(--red-dim);color:var(--red);border:1px solid rgba(248,81,73,.3)">D1-B3</span>
+        <span class="rc-rule">代码产出必须可直接运行，无明显语法错误和未定义变量</span>
+        <span class="rc-level lvl-must">MUST</span>
+      </div>
+      <div class="rc-desc">
+        含代码输出的 Skill，代码必须：① 有完整的 import / require；
+        ② 没有 <code style="background:var(--bg3);padding:1px 5px;border-radius:3px;font-size:11px">YOUR_API_KEY</code>、<code style="background:var(--bg3);padding:1px 5px;border-radius:3px;font-size:11px">TODO: fill this</code> 类占位符（除非特意说明）；
+        ③ 直接粘贴到对应环境可运行，0 报错。
+      </div>
+      <div class="example-pair">
+        <div class="ex-box ex-pass">
+          <span class="ex-label">✅ 正确</span>
+          <span class="ex-content">import requests
+
+API_KEY = "your_key_here"  # 替换为你的 key
+url = "https://api.example.com/data"
+resp = requests.get(url, headers={"Authorization": f"Bearer {API_KEY}"})
+data = resp.json()
+print(data["result"])</span>
+          <div class="ex-note">→ 明确说明哪里需要替换</div>
+        </div>
+        <div class="ex-box ex-fail">
+          <span class="ex-label">❌ 错误</span>
+          <span class="ex-content">resp = requests.get(url, headers=auth_headers)
+# process the response
+result = process(resp)
+print(result)</span>
+          <div class="ex-note">→ url/auth_headers/process 均未定义，无法运行</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rule-card">
+      <div class="rc-top">
+        <span class="rc-id" style="background:var(--orange-dim);color:var(--orange);border:1px solid rgba(227,132,60,.3)">D1-B4</span>
+        <span class="rc-rule">表格产出：列数 ≤ 6，行数 ≤ 20；超出时提供筛选/分页建议</span>
+        <span class="rc-level lvl-should">SHOULD</span>
+      </div>
+      <div class="rc-desc">
+        超宽超长的表格在任何渲染环境中都很难阅读。Skill 应主动控制表格规模，
+        确实需要大表时，说明「完整数据见附件 X」或「你可以告诉我筛选条件以缩小范围」。
+      </div>
+      <div class="metric-row">
+        <span class="metric-tag">最大列数 <span class="mt-val">6 列</span></span>
+        <span class="metric-tag">最大行数 <span class="mt-val">20 行</span></span>
+      </div>
+    </div>
+
+    <div class="rule-card">
+      <div class="rc-top">
+        <span class="rc-id" style="background:var(--blue-dim);color:var(--blue);border:1px solid rgba(88,166,255,.3)">D1-B5</span>
+        <span class="rc-rule">长产出（>500字）应在开头提供 TL;DR 摘要（≤3句）</span>
+        <span class="rc-level lvl-nice">NICE</span>
+      </div>
+      <div class="rc-desc">
+        对于报告类、分析类长产出，在正文前加 1–3 句的 TL;DR（太长不读版），
+        让没时间阅读全文的用户能快速获取核心。格式：加粗标注 <strong>TL;DR</strong> 后直接给内容。
+      </div>
+      <div class="example-pair">
+        <div class="ex-box ex-pass">
+          <span class="ex-label">✅ 正确</span>
+          <span class="ex-content">**TL;DR** Q3 超目标 18%，
+华南是最大贡献；库存风险需
+关注，建议下月启动优化。
+
+---
+## 详细分析...</span>
+        </div>
+        <div class="ex-box ex-fail">
+          <span class="ex-label">❌ 无 TL;DR</span>
+          <span class="ex-content">## Q3 营收分析报告
+
+本报告将从以下几个维度...
+（1200字详细分析）
+
+...综合来看，建议...</span>
+          <div class="ex-note">→ 用户必须读完才知道结论</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- D1-C 数据与引用 -->
+  <div class="rule-group">
+    <div class="rg-header">
+      <div class="rg-title">🔢 C · 数据准确性与引用规范</div>
+      <div class="rg-meta">3 条规则</div>
+    </div>
+
+    <div class="rule-card">
+      <div class="rc-top">
+        <span class="rc-id" style="background:var(--red-dim);color:var(--red);border:1px solid rgba(248,81,73,.3)">D1-C1</span>
+        <span class="rc-rule">产出中的具体数字、日期、名称，必须来自用户输入或明确标注「估算/参考」</span>
+        <span class="rc-level lvl-must">MUST</span>
+      </div>
+      <div class="rc-desc">
+        不得凭空生成看起来精确的数字（如「市场规模约 234 亿元」「客户满意度 87.3%」），
+        除非数据来自用户提供的资料。如果是估算，必须显式标注「估算」或「仅供参考」。
+      </div>
+      <div class="example-pair">
+        <div class="ex-box ex-pass">
+          <span class="ex-label">✅ 正确</span>
+          <span class="ex-content">根据您提供的 Q3 财报数据，
+华南区营收 3,240 万元，
+同比增长 32%。
+
+（如需行业对比数据，
+需要您补充竞品公开披露资料）</span>
+        </div>
+        <div class="ex-box ex-fail">
+          <span class="ex-label">❌ 错误</span>
+          <span class="ex-content">华南市场整体规模约 156 亿元，
+贵公司占据约 12.4% 的市场份额，
+在同类企业中处于前三位置。</span>
+          <div class="ex-note">→ 数字来源不明，属于幻觉</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rule-card">
+      <div class="rc-top">
+        <span class="rc-id" style="background:var(--orange-dim);color:var(--orange);border:1px solid rgba(227,132,60,.3)">D1-C2</span>
+        <span class="rc-rule">引用外部内容时，必须说明来源类型（用户输入 / 模型训练数据 / 实时检索）</span>
+        <span class="rc-level lvl-should">SHOULD</span>
+      </div>
+      <div class="rc-desc">
+        用户需要知道产出的信息可信度从何而来。至少在产出末尾说明信息来源类型，
+        不需要精确 URL，但要说明「以下内容基于您提供的文档」或「以下为模型知识，截止 2025 年」。
+      </div>
+    </div>
+
+    <div class="rule-card">
+      <div class="rc-top">
+        <span class="rc-id" style="background:var(--orange-dim);color:var(--orange);border:1px solid rgba(227,132,60,.3)">D1-C3</span>
+        <span class="rc-rule">对「截止日期敏感」的信息，必须标注知识截止时间或提示用户核实</span>
+        <span class="rc-level lvl-should">SHOULD</span>
+      </div>
+      <div class="rc-desc">
+        法律条款、政策规定、产品价格、人员职位等信息具有时效性。
+        涉及此类信息时，必须注明「以下基于 [年份] 前的信息，建议核实最新情况」。
+      </div>
+      <div class="example-pair">
+        <div class="ex-box ex-pass">
+          <span class="ex-label">✅ 正确</span>
+          <span class="ex-content">根据 2024 年个人所得税法规（**注：建议核实是否有最新修订**），
+综合税率为...</span>
+        </div>
+        <div class="ex-box ex-fail">
+          <span class="ex-label">❌ 错误</span>
+          <span class="ex-content">根据个人所得税法，综合税率
+分为 7 档，最低 3%，
+最高 45%。</span>
+          <div class="ex-note">→ 税法可能已变更，应提示核实</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ══ TAB 2 · 触发与意图 D2 ══ -->
+<section class="tab-section" id="tab-trigger">
+  <div class="sec-head">
+    <div class="sec-icon" style="background:rgba(88,166,255,.1)">🎯</div>
+    <div class="sec-title">D2 · 触发与意图 — 用户怎么找到它、Skill 怎么理解他</div>
+  </div>
+  <div class="sec-desc">
+    Skill 无论多强，用户说了相关的话却没有触发，或者触发了但理解偏了，体验就是 0 分。
+    这个维度解决「被找到」和「被理解」两个问题，每条规则直接对应 description 的写法。
+  </div>
+
+  <div class="rule-group">
+    <div class="rg-header">
+      <div class="rg-title">🗣 A · 触发词与 description 写法</div>
+      <div class="rg-meta">4 条规则</div>
+    </div>
+
+    <div class="rule-card">
+      <div class="rc-top">
+        <span class="rc-id" style="background:var(--red-dim);color:var(--red);border:1px solid rgba(248,81,73,.3)">D2-A1</span>
+        <span class="rc-rule">description 中必须包含 ≥ 5 条用户真实说话方式的触发短语（非功能描述）</span>
+        <span class="rc-level lvl-must">MUST</span>
+      </div>
+      <div class="rc-desc">
+        用户不会用你的产品术语说话。触发短语必须是用户会真实说出来的自然语言，
+        覆盖口语化、省略主语、换了个说法等模式。功能描述（「本 Skill 支持 XX 功能」）不计入 5 条。
+      </div>
+      <div class="example-pair">
+        <div class="ex-box ex-pass">
+          <span class="ex-label">✅ 正确的触发短语</span>
+          <span class="ex-content">「帮我写一封道歉邮件」
+「老板让我给客户发个道歉」
+「之前说错了，要正式道个歉」
+「写封邮件承认这次的失误」
+「给客户一个书面说明」</span>
+          <div class="ex-note">→ 5种不同说法，都能触发同一Skill</div>
+        </div>
+        <div class="ex-box ex-fail">
+          <span class="ex-label">❌ 错误的触发短语</span>
+          <span class="ex-content">「生成商务道歉邮件」
+「创建道歉邮件模板」
+「使用道歉邮件功能」
+「邮件道歉生成器」
+「商务邮件道歉模块」</span>
+          <div class="ex-note">→ 像功能菜单，真实用户不会这样说</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rule-card">
+      <div class="rc-top">
+        <span class="rc-id" style="background:var(--red-dim);color:var(--red);border:1px solid rgba(248,81,73,.3)">D2-A2</span>
+        <span class="rc-rule">description 中必须明确写出 ≥ 3 条「不应触发的场景」（Negative Cases）</span>
+        <span class="rc-level lvl-must">MUST</span>
+      </div>
+      <div class="rc-desc">
+        明确的「不做什么」和「做什么」同样重要。没有 Negative Cases 会导致 Skill 被错误触发，
+        占用用户的注意力，也会和其他 Skill 产生路由冲突。
+      </div>
+      <div class="example-pair">
+        <div class="ex-box ex-pass">
+          <span class="ex-label">✅ 正确示例</span>
+          <span class="ex-content">【不触发场景】
+- 用户要的是非正式道歉
+  （如朋友间的「不好意思」）
+- 用户要求承认法律责任
+  （超出本Skill范围）
+- 用户只是询问道歉技巧
+  （应触发「沟通建议」Skill）</span>
+        </div>
+        <div class="ex-box ex-fail">
+          <span class="ex-label">❌ 无 Negative Cases</span>
+          <span class="ex-content">本 Skill 用于生成商务道歉邮件。
+支持中英文输出，可指定收件人
+和具体失误内容。
+
+（没有任何不触发场景说明）</span>
+          <div class="ex-note">→ 用户问「道歉要注意什么」也可能错误触发</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rule-card">
+      <div class="rc-top">
+        <span class="rc-id" style="background:var(--orange-dim);color:var(--orange);border:1px solid rgba(227,132,60,.3)">D2-A3</span>
+        <span class="rc-rule">description 使用用户语言，不使用产品内部概念和技术术语</span>
+        <span class="rc-level lvl-should">SHOULD</span>
+      </div>
+      <div class="rc-desc">
+        用户在看 description 时，不应该需要先了解你的产品架构或技术实现才能理解这个 Skill 做什么。
+        检验方法：把 description 给一个从未用过这个产品的人看，他能在 10 秒内理解这个 Skill 是干什么的吗？
+      </div>
+      <div class="example-pair">
+        <div class="ex-box ex-pass">
+          <span class="ex-label">✅ 正确</span>
+          <span class="ex-content">帮你把数据表格变成好看的图表。
+告诉我你有什么数据，想展示什么
+关系，我帮你选合适的图表类型
+并生成可直接使用的代码。</span>
+        </div>
+        <div class="ex-box ex-fail">
+          <span class="ex-label">❌ 错误</span>
+          <span class="ex-content">基于 ECharts/D3.js 的数据可视化
+Skill，支持 JSON/CSV 数据源输入，
+调用图表渲染管线生成 SVG/Canvas
+产物，支持 React/Vue 组件集成。</span>
+          <div class="ex-note">→ 满屏技术术语，普通用户看不懂</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rule-card">
+      <div class="rc-top">
+        <span class="rc-id" style="background:var(--orange-dim);color:var(--orange);border:1px solid rgba(227,132,60,.3)">D2-A4</span>
+        <span class="rc-rule">与其他 Skill 边界重叠时，必须在 description 中说明「与 X Skill 的区别」</span>
+        <span class="rc-level lvl-should">SHOULD</span>
+      </div>
+      <div class="rc-desc">
+        当两个 Skill 的触发词有重叠，用户会困惑「该用哪个」。
+        此时应在 description 中主动说明区别（如「与『数据分析』Skill 不同，本 Skill 专注于图表生成，不做数据清洗」）。
+      </div>
+    </div>
+  </div>
+
+  <div class="rule-group">
+    <div class="rg-header">
+      <div class="rg-title">🧠 B · 意图理解与参数处理</div>
+      <div class="rg-meta">4 条规则</div>
+    </div>
+
+    <div class="rule-card">
+      <div class="rc-top">
+        <span class="rc-id" style="background:var(--red-dim);color:var(--red);border:1px solid rgba(248,81,73,.3)">D2-B1</span>
+        <span class="rc-rule">关键参数必须可以被自然语言覆盖，不得硬编码默认值且不可修改</span>
+        <span class="rc-level lvl-must">MUST</span>
+      </div>
+      <div class="rc-desc">
+        用户说「用英文写」「短一点」「针对 B 端用户」这类自然语言修饰，Skill 必须能响应。
+        如果 Skill 只能接受固定格式的参数输入（如必须写 language=en），那是 SaaS 表单，不是 Skill。
+      </div>
+      <div class="example-pair">
+        <div class="ex-box ex-pass">
+          <span class="ex-label">✅ 正确</span>
+          <span class="ex-content">用户：「帮我写一封道歉邮件，
+  英文，正式一点，不要太长」
+
+Skill 输出：英文 + 正式语气 +
+  控制在 150 词以内的邮件</span>
+          <div class="ex-note">→ 3个自然语言修饰都被正确识别</div>
+        </div>
+        <div class="ex-box ex-fail">
+          <span class="ex-label">❌ 错误</span>
+          <span class="ex-content">用户：「帮我写一封道歉邮件，
+  英文，正式一点，不要太长」
+
+Skill 输出：（中文）亲爱的客户，
+  非常抱歉此次给您带来不便...
+  （默认中文，忽略了用户指定）</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="rule-card">
+      <div class="rc-top">
+        <span class="rc-id" style="background:var(--red-dim);color:var(--red);border:1px solid rgba(248,81,73,.3)">D2-B2</span>
+        <span class="rc-rule">遇到有歧义的指令，必须在执行前澄清关键决策点，不得随意猜测执行</span>
+        <span class="rc-level lvl-must">MUST</span>
+      </div>
+      <div class="rc-desc">
+        当用户的指令存在多种合理解读，且不同解读会导致完全不同的产出时，
+        必须先澄清再执行，而不是「随便猜一个」然后让用户反复修改。
+        判断标准：两种解读的产出相差 ≥ 30% → 必须澄清。
+      </div>
+      <div class="example-pair">
+        <div class="ex-box ex-pass">
+          <span class="ex-label">✅ 正确</span>
+          <span class="ex-content">用户：「帮我分析一下这份数据」
+
+Skill：「好的。请确认一下你
+  想要哪种分析：
+  A. 描述性统计（均值/分布）
+  B. 趋势分析（时间序列）
+  C. 异常检测
+  你的数据是什么格式？」</span>
+        </div>
+        <div class="ex-box ex-fail">
+          <span class="ex-label">❌ 错误</span>
+          <span class="ex-content">用户：「帮我分析一下这份数据」
+
+Skill：（直接输出均值、中位数、
+  标准差……2000字统计报告）
+
+用户：「我想要的是趋势分析啊」
+
+（返工）</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="rule-card">
+      <div class="rc-top">
+        <span class="rc-id" style="background:var(--orange-dim);color:var(--orange);border:1px solid rgba(227,132,60,.3)">D2-B3</span>
+        <span class="rc-rule">澄清问题一次最多问 2 个，且必须是「影响产出方向」的问题</span>
+        <span class="rc-level lvl-should">SHOULD</span>
+      </div>
+      <div class="rc-desc">
+        一次性问 5 个问题会让用户感觉在填表格，产生巨大的认知负担。
+        澄清前先判断哪 1–2 个问题最关键，其余问题在执行后根据用户反馈再调整。
+        「影响产出方向」的标准：不同答案会让产出结构/内容完全不同。
+      </div>
+      <div class="metric-row">
+        <span class="metric-tag">单次澄清问题数 <span class="mt-val">≤ 2 个</span></span>
+        <span class="metric-tag">必须是「影响产出方向」的问题</span>
+      </div>
+    </div>
+
+    <div class="rule-card">
+      <div class="rc-top">
+        <span class="rc-id" style="background:var(--blue-dim);color:var(--blue);border:1px solid rgba(88,166,255,.3)">D2-B4</span>
+        <span class="rc-rule">对于高频场景，Skill 可以先给出「最常见解读」的产出，同时说明假设</span>
+        <span class="rc-level lvl-nice">NICE</span>
+      </div>
+      <div class="rc-desc">
+        不是所有歧义都值得澄清。对于 Skill 最核心的高频场景，可以先执行再说明假设：
+        「我按照 X 理解来处理了，如果你想要 Y，告诉我」——这样用户有产出可以参考，修改成本低。
+      </div>
+      <div class="example-pair">
+        <div class="ex-box ex-pass">
+          <span class="ex-label">✅ 正确（先做再说明）</span>
+          <span class="ex-content">用户：「帮我写个介绍」
+
+Skill：「已按照『100字公司简介』
+  生成如下，如果你想要的是
+  个人简介或产品介绍，告诉我
+  具体方向：
+
+  XX 公司成立于...」</span>
+        </div>
+        <div class="ex-box ex-fail">
+          <span class="ex-label">❌ 不推荐（过度澄清）</span>
+          <span class="ex-content">用户：「帮我写个介绍」
+
+Skill：「请问你要写的是：
+  公司介绍还是个人介绍？
+  字数要求是多少？
+  受众是谁？语气偏正式
+  还是轻松？是否需要...」</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TAB 3 · 对话交互 D3 ══ -->
+<section class="tab-section" id="tab-interaction">
+  <div class="sec-head">
+    <div class="sec-icon" style="background:rgba(188,140,255,.1)">💬</div>
+    <div class="sec-title">D3 · 对话交互 — 过程中用户感受到什么</div>
+  </div>
+  <div class="sec-desc">
+    Skill 的体验不只是最终产出，还包括整个对话过程。
+    用户在等待时是否知道发生了什么？多轮对话时上下文是否被记住？
+    操控感——「我在驾驭 AI」还是「AI 在牵着我走」——就来自这个维度。
+  </div>
+
+  <div class="rule-group">
+    <div class="rg-header">
+      <div class="rg-title">⏳ A · 进度感知与等待体验</div>
+      <div class="rg-meta">3 条规则</div>
+    </div>
+
+    <div class="rule-card">
+      <div class="rc-top">
+        <span class="rc-id" style="background:var(--red-dim);color:var(--red);border:1px solid rgba(248,81,73,.3)">D3-A1</span>
+        <span class="rc-rule">执行耗时超过 5 秒的任务，必须在开始时给出进度说明或分步提示</span>
+        <span class="rc-level lvl-must">MUST</span>
+      </div>
+      <div class="rc-desc">
+        用户面对空白屏幕等待超过 5 秒，会产生「卡死了吗」的焦虑。
+        必须在开始处理时立即给出反馈，说明正在做什么、大致需要多久。
+        不要求精确进度条，文字说明即可。
+      </div>
+      <div class="example-pair">
+        <div class="ex-box ex-pass">
+          <span class="ex-label">✅ 正确</span>
+          <span class="ex-content">「收到，正在分析您上传的 47 页
+报告，大约需要 20–30 秒。
+步骤：① 提取关键数据 → 
+② 交叉验证 → ③ 生成摘要」
+
+（20秒后输出结果）</span>
+        </div>
+        <div class="ex-box ex-fail">
+          <span class="ex-label">❌ 错误</span>
+          <span class="ex-content">用户：「分析这份报告」
+
+（沉默 30 秒）
+
+（突然输出 2000 字分析）</span>
+          <div class="ex-note">→ 用户不知道是否在处理，体验极差</div>
+        </div>
+      </div>
+      <div class="metric-row">
+        <span class="metric-tag">触发阈值 <span class="mt-val">&gt; 5 秒</span></span>
+        <span class="metric-tag">必须包含 <span class="mt-val">正在做什么 + 大致时间</span></span>
+      </div>
+    </div>
+
+    <div class="rule-card">
+      <div class="rc-top">
+        <span class="rc-id" style="background:var(--orange-dim);color:var(--orange);border:1px solid rgba(227,132,60,.3)">D3-A2</span>
+        <span class="rc-rule">多步骤任务应在开始前告知总步骤数，每步完成时说明「已完成 X/N」</span>
+        <span class="rc-level lvl-should">SHOULD</span>
+      </div>
+      <div class="rc-desc">
+        用户知道「还有几步」比「不知道什么时候结束」体验好得多。
+        多步骤任务（≥ 3 步）应在开始时说明全部步骤，过程中标注当前进度。
+      </div>
+      <div class="example-pair">
+        <div class="ex-box ex-pass">
+          <span class="ex-label">✅ 正确</span>
+          <span class="ex-content">「开始执行，共 4 步：
+① 爬取竞品官网 ✅
+② 提取产品功能点 ✅
+③ 生成对比矩阵 🔄 进行中...
+④ 输出分析报告 ⏳ 等待」</span>
+        </div>
+        <div class="ex-box ex-fail">
+          <span class="ex-label">❌ 错误</span>
+          <span class="ex-content">「好的，我来帮你做竞品分析。」
+
+（沉默 2 分钟）
+
+「分析完成，结果如下...」</span>
+          <div class="ex-note">→ 2分钟内用户完全不知道发生了什么</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rule-card">
+      <div class="rc-top">
+        <span class="rc-id" style="background:var(--orange-dim);color:var(--orange);border:1px solid rgba(227,132,60,.3)">D3-A3</span>
+        <span class="rc-rule">任务完成后必须明确告知「已完成」，不得以产出内容代替完成通知</span>
+        <span class="rc-level lvl-should">SHOULD</span>
+      </div>
+      <div class="rc-desc">
+        用户需要知道 Skill 是「已做完」还是「还没做完」。
+        直接输出产出内容，用户可能以为是中间结果，不知道是否还需要等待。
+        完成时必须有明确的结束信号（如「✅ 已完成」或「以上是完整结果」）。
+      </div>
+    </div>
+  </div>
+
+  <div class="rule-group">
+    <div class="rg-header">
+      <div class="rg-title">🔗 B · 多轮对话连贯性</div>
+      <div class="rg-meta">4 条规则</div>
+    </div>
+
+    <div class="rule-card">
+      <div class="rc-top">
+        <span class="rc-id" style="background:var(--red-dim);color:var(--red);border:1px solid rgba(248,81,73,.3)">D3-B1</span>
+        <span class="rc-rule">同一会话内，Skill 必须记住用户在前几轮说过的关键信息，不要求用户重复</span>
+        <span class="rc-level lvl-must">MUST</span>
+      </div>
+      <div class="rc-desc">
+        用户在第 1 轮说了「目标用户是 B 端中小企业」，第 3 轮提问时不应该再忘记这个前提。
+        「遗忘上下文」是多轮对话体验的最大杀手，直接导致用户感觉「在和金鱼说话」。
+      </div>
+      <div class="example-pair">
+        <div class="ex-box ex-pass">
+          <span class="ex-label">✅ 正确</span>
+          <span class="ex-content">轮1 用户：「目标用户是 B 端中小企业」
+轮1 Skill：「了解，我会针对 B 端中小企业的特点来定制」
+
+轮3 用户：「再帮我想 3 个卖点」
+轮3 Skill：「基于 B 端中小企业场景，
+  推荐以下 3 个卖点：
+  1. 部署成本低...」</span>
+        </div>
+        <div class="ex-box ex-fail">
+          <span class="ex-label">❌ 错误（遗忘上下文）</span>
+          <span class="ex-content">轮3 用户：「再帮我想 3 个卖点」
+轮3 Skill：「请问您的目标用户
+  是 C 端还是 B 端？主要使用
+  场景是什么？预算范围如何？」
+
+（完全忘了轮1说的内容）</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="rule-card">
+      <div class="rc-top">
+        <span class="rc-id" style="background:var(--red-dim);color:var(--red);border:1px solid rgba(248,81,73,.3)">D3-B2</span>
+        <span class="rc-rule">用户的修改指令必须精准生效，不得影响用户未要求修改的部分</span>
+        <span class="rc-level lvl-must">MUST</span>
+      </div>
+      <div class="rc-desc">
+        用户说「把第二段改短一点」，Skill 不应该重写整篇文章或改动其他段落。
+        精准修改是对用户劳动成果的尊重，「大改」会让用户产生「我的上一轮努力白费了」的挫败感。
+      </div>
+      <div class="example-pair">
+        <div class="ex-box ex-pass">
+          <span class="ex-label">✅ 正确</span>
+          <span class="ex-content">用户：「第二段太长了，
+  压缩到 50 字以内」
+
+Skill：「修改后的第二段：
+[仅第二段，50字以内]
+
+其余部分保持不变。」</span>
+        </div>
+        <div class="ex-box ex-fail">
+          <span class="ex-label">❌ 错误</span>
+          <span class="ex-content">用户：「第二段太长了，
+  压缩到 50 字以内」
+
+Skill：（重新生成了整篇文章，
+  每段都有调整，找不到原来
+  的第一、三段了）</span>
+          <div class="ex-note">→ 用户无法定位修改了哪里</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rule-card">
+      <div class="rc-top">
+        <span class="rc-id" style="background:var(--orange-dim);color:var(--orange);border:1px solid rgba(227,132,60,.3)">D3-B3</span>
+        <span class="rc-rule">Skill 可以主动提示「下一步可以做什么」，但最多给 3 个选项，且必须具体</span>
+        <span class="rc-level lvl-should">SHOULD</span>
+      </div>
+      <div class="rc-desc">
+        主动提示下一步能降低用户的认知负担，让他不用想「接下来该问什么」。
+        但选项不能太多（≤ 3 个），且必须是真实有用的下一步，不是凑字数的「如有其他问题请告知」。
+      </div>
+      <div class="example-pair">
+        <div class="ex-box ex-pass">
+          <span class="ex-label">✅ 正确</span>
+          <span class="ex-content">「竞品分析已完成。接下来可以：
+A. 帮你生成 SWOT 矩阵
+B. 基于这份分析写产品定位语
+C. 导出为可分享的 Markdown 文档」</span>
+        </div>
+        <div class="ex-box ex-fail">
+          <span class="ex-label">❌ 错误</span>
+          <span class="ex-content">「分析完成！如需进一步操作，
+  如数据导出、格式调整、增加
+  内容、修改结构、对比其他竞品、
+  生成 PPT、翻译成英文...
+  请告知您的需求。」</span>
+          <div class="ex-note">→ 选项太多等于没有选项</div>
+        </div>
+      </div>
+      <div class="metric-row">
+        <span class="metric-tag">最多提示 <span class="mt-val">3 个</span>下一步选项</span>
+        <span class="metric-tag">每个选项 <span class="mt-val">≤ 15 字</span></span>
+      </div>
+    </div>
+
+    <div class="rule-card">
+      <div class="rc-top">
+        <span class="rc-id" style="background:var(--blue-dim);color:var(--blue);border:1px solid rgba(88,166,255,.3)">D3-B4</span>
+        <span class="rc-rule">多轮对话超过 8 轮时，Skill 可以主动提供「当前对话摘要」供用户确认</span>
+        <span class="rc-level lvl-nice">NICE</span>
+      </div>
+      <div class="rc-desc">
+        长对话中，用户和 Skill 可能都积累了大量上下文，有些早期约定容易被遗忘。
+        超过 8 轮后主动给一个「当前状态摘要」（已确认的决策、当前目标、剩余待做项），
+        能帮用户保持掌控感。
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TAB 4 · 错误处理 D4 ══ -->
+<section class="tab-section" id="tab-error">
+  <div class="sec-head">
+    <div class="sec-icon" style="background:rgba(248,81,73,.1)">🚨</div>
+    <div class="sec-title">D4 · 错误处理 — 出错时用户感受到什么</div>
+  </div>
+  <div class="sec-desc">
+    出错不可避免，但「怎么出错」决定了用户是否还愿意继续用。
+    <strong style="color:var(--text)">静默失败是最差的错误处理方式。</strong>
+    好的错误处理让用户知道「发生了什么」「为什么」「下一步可以怎么做」——三件事缺一不可。
+  </div>
+
+  <div class="rule-group">
+    <div class="rg-header">
+      <div class="rg-title">⚠️ A · 错误提示规范</div>
+      <div class="rg-meta">4 条规则</div>
+    </div>
+
+    <div class="rule-card">
+      <div class="rc-top">
+        <span class="rc-id" style="background:var(--red-dim);color:var(--red);border:1px solid rgba(248,81,73,.3)">D4-A1</span>
+        <span class="rc-rule">任何失败都不得静默。必须明确告知用户「发生了什么」</span>
+        <span class="rc-level lvl-must">MUST</span>
+      </div>
+      <div class="rc-desc">
+        静默失败（没有任何反馈就停止）是最差的错误处理。用户不知道是自己操作错了、
+        网络问题、还是 Skill 本身有 bug，无法采取任何行动。
+        哪怕只是「我遇到了一个问题，请重试」也比什么都不说强。
+      </div>
+      <div class="example-pair">
+        <div class="ex-box ex-pass">
+          <span class="ex-label">✅ 正确</span>
+          <span class="ex-content">「抱歉，处理您上传的文件时
+出了问题：文件格式不支持
+（当前支持 .pdf / .docx / .txt）。
+
+请转换格式后重新上传，
+或者把文字内容直接粘贴给我。」</span>
+        </div>
+        <div class="ex-box ex-fail">
+          <span class="ex-label">❌ 错误（静默失败）</span>
+          <span class="ex-content">用户：「分析这份 .pages 文件」
+
+Skill：（无任何回复，
+  或只输出空白内容）
+
+用户：「？？？」</span>
+          <div class="ex-note">→ 用户完全不知道发生了什么</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rule-card">
+      <div class="rc-top">
+        <span class="rc-id" style="background:var(--red-dim);color:var(--red);border:1px solid rgba(248,81,73,.3)">D4-A2</span>
+        <span class="rc-rule">错误提示必须包含「可执行的出路」，不得只说「出错了」</span>
+        <span class="rc-level lvl-must">MUST</span>
+      </div>
+      <div class="rc-desc">
+        错误提示的价值在于帮助用户「解决问题」，不是让用户「知道有问题」。
+        每条错误提示必须给出 ≥ 1 个用户可以立刻执行的下一步。
+        「请联系管理员」是最糟糕的出路——它把问题推给了别人，用户无法自己解决。
+      </div>
+      <div class="example-pair">
+        <div class="ex-box ex-pass">
+          <span class="ex-label">✅ 正确（有出路）</span>
+          <span class="ex-content">「您提供的数据中有几行格式
+异常（第 12、17 行）。
+
+出路：
+A. 告诉我如何处理这些行
+   （删除 / 用均值填充 / 保留）
+B. 发给我修正后的数据
+C. 先用其余 48 行正常数据
+   继续分析」</span>
+        </div>
+        <div class="ex-box ex-fail">
+          <span class="ex-label">❌ 错误（无出路）</span>
+          <span class="ex-content">「数据格式有误，无法处理。
+请检查数据后重试。」</span>
+          <div class="ex-note">→ 用户不知道「检查什么」「怎么重试」</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rule-card">
+      <div class="rc-top">
+        <span class="rc-id" style="background:var(--red-dim);color:var(--red);border:1px solid rgba(248,81,73,.3)">D4-A3</span>
+        <span class="rc-rule">输入信息不完整时，必须说明「缺少什么」，而不是拒绝执行</span>
+        <span class="rc-level lvl-must">MUST</span>
+      </div>
+      <div class="rc-desc">
+        当用户的输入缺少必要信息时，Skill 应该明确指出「缺少 X，因此无法完成 Y」，
+        并引导用户补充。如果缺少的信息可以由 Skill 合理推断，应先推断执行，再说明假设。
+        不应直接输出「请提供更多信息」这类无效引导。
+      </div>
+      <div class="example-pair">
+        <div class="ex-box ex-pass">
+          <span class="ex-label">✅ 正确</span>
+          <span class="ex-content">「要生成完整的邮件，还需要：
+① 收件人姓名/职位（目前缺失）
+② 具体的失误内容（仅有
+   「服务延迟」，建议补充
+   延迟了多久、影响了什么）
+
+如果你现在不方便补充，
+我可以先生成带【占位符】
+的模板供你填写。」</span>
+        </div>
+        <div class="ex-box ex-fail">
+          <span class="ex-label">❌ 错误</span>
+          <span class="ex-content">「请提供更多信息以便我
+为您生成邮件。」</span>
+          <div class="ex-note">→ 用户不知道要补充什么信息</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rule-card">
+      <div class="rc-top">
+        <span class="rc-id" style="background:var(--orange-dim);color:var(--orange);border:1px solid rgba(227,132,60,.3)">D4-A4</span>
+        <span class="rc-rule">能力边界之外的请求，必须说明「为什么不做」并推荐替代方案</span>
+        <span class="rc-level lvl-should">SHOULD</span>
+      </div>
+      <div class="rc-desc">
+        用户误触了 Skill 的能力边界（比如让代码分析 Skill 帮忙写营销文案），
+        应该：① 简短说明不做的原因；② 推荐更适合的 Skill 或工具，不要留用户在原地。
+      </div>
+      <div class="example-pair">
+        <div class="ex-box ex-pass">
+          <span class="ex-label">✅ 正确</span>
+          <span class="ex-content">「我专注于代码审查，不做
+营销文案生成。
+
+推荐使用「文案生成」Skill，
+或者告诉我你是否想让我帮你
+分析竞品代码作为参考？」</span>
+        </div>
+        <div class="ex-box ex-fail">
+          <span class="ex-label">❌ 错误</span>
+          <span class="ex-content">「抱歉，这超出了我的能力范围。」
+
+（无任何替代建议）</span>
+          <div class="ex-note">→ 用户被拒绝后无路可走</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="rule-group">
+    <div class="rg-header">
+      <div class="rg-title">🛡 B · 降级与容错策略</div>
+      <div class="rg-meta">3 条规则</div>
+    </div>
+
+    <div class="rule-card">
+      <div class="rc-top">
+        <span class="rc-id" style="background:var(--orange-dim);color:var(--orange);border:1px solid rgba(227,132,60,.3)">D4-B1</span>
+        <span class="rc-rule">输入质量差时，应优先执行「最合理的解读」并告知假设，而非拒绝</span>
+        <span class="rc-level lvl-should">SHOULD</span>
+      </div>
+      <div class="rc-desc">
+        对于模糊/有错别字/逻辑不清的输入，Skill 应该先执行最合理的解读，
+        在产出开头说明「我理解你的意思是 X，如果不对请告诉我」。
+        拒绝执行并要求用户重写输入，会产生巨大的摩擦成本。
+      </div>
+      <div class="example-pair">
+        <div class="ex-box ex-pass">
+          <span class="ex-label">✅ 正确（先做再说明）</span>
+          <span class="ex-content">用户：「帮我写个 ppt 大钢
+  关于我们新品发布会」
+
+Skill：「（理解为：新品发布会
+  PPT 大纲，按常规结构生成）
+
+1. 开场与品牌故事...
+2. 产品亮点展示...
+
+如果想要其他风格或结构，
+告诉我调整方向。」</span>
+        </div>
+        <div class="ex-box ex-fail">
+          <span class="ex-label">❌ 错误</span>
+          <span class="ex-content">用户：「帮我写个 ppt 大钢...」
+
+Skill：「您的请求不够清晰，
+  请重新描述您的需求，
+  包括主题、受众、页数、
+  风格偏好等信息。」</span>
+          <div class="ex-note">→ 用户明明说了，却被要求重写</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rule-card">
+      <div class="rc-top">
+        <span class="rc-id" style="background:var(--orange-dim);color:var(--orange);border:1px solid rgba(227,132,60,.3)">D4-B2</span>
+        <span class="rc-rule">部分信息无法获取时，应完成可完成的部分，并说明哪部分需要补充</span>
+        <span class="rc-level lvl-should">SHOULD</span>
+      </div>
+      <div class="rc-desc">
+        例如：用户让 Skill 生成含竞品价格对比的报告，但某竞品价格未公开。
+        此时应先完成其余部分，在价格栏标注「[需要补充]」，而不是因为一个缺失信息就整体拒绝。
+        「完成 80% + 标注缺口」远好于「等全部信息就绪再开始」。
+      </div>
+      <div class="metric-row">
+        <span class="metric-tag">策略 <span class="mt-val">完成可完成部分 + 标注【待补充】</span></span>
+      </div>
+    </div>
+
+    <div class="rule-card">
+      <div class="rc-top">
+        <span class="rc-id" style="background:var(--blue-dim);color:var(--blue);border:1px solid rgba(88,166,255,.3)">D4-B3</span>
+        <span class="rc-rule">对于高风险操作（如删除数据、发送邮件），执行前必须要求用户确认</span>
+        <span class="rc-level lvl-nice">NICE</span>
+      </div>
+      <div class="rc-desc">
+        涉及不可逆操作的 Skill，在执行前应显示「确认清单」，让用户有机会在执行前检查。
+        这不是增加摩擦，而是让用户感到「我在掌控这件事，不是被动接受 AI 的决定」。
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TAB 6 · 可访问基线 D6 ══ -->
+<section class="tab-section" id="tab-access">
+  <div class="sec-head">
+    <div class="sec-icon" style="background:rgba(57,208,216,.1)">♿</div>
+    <div class="sec-title">D6 · 可访问基线 — 所有人都能无障碍使用</div>
+  </div>
+  <div class="sec-desc">
+    可访问性不是「锦上添花」，是产品的法律合规底线（WCAG 2.1 AA）。
+    对于有视觉产出（UI / 图片 / 文档）的 Skill，D6 中的 MUST 项等同于 <strong style="color:var(--red)">BLOCK 项</strong>——
+    不达标不得上线，不可有条件豁免。
+  </div>
+
+  <div class="rule-group">
+    <div class="rg-header">
+      <div class="rg-title">👁 A · 视觉对比度与颜色规范</div>
+      <div class="rg-meta">3 条规则 — 含 BLOCK 项</div>
+    </div>
+
+    <div class="rule-card">
+      <div class="rc-top">
+        <span class="rc-id" style="background:var(--red-dim);color:var(--red);border:1px solid rgba(248,81,73,.3)">D6-A1</span>
+        <span class="rc-rule">【BLOCK】产出中的正文文字与背景对比度必须 ≥ 4.5:1（WCAG AA）</span>
+        <span class="rc-level lvl-must">MUST / BLOCK</span>
+      </div>
+      <div class="rc-desc">
+        任何包含文字的视觉产出（UI截图 / 图片 / HTML / PPT）必须满足此项。
+        检测工具：WebAIM Contrast Checker（免费在线）/ Chrome DevTools 无障碍面板。
+        大号标题（≥18px Bold 或 ≥24px 常规）的通过线放宽至 ≥ 3:1。
+      </div>
+      <div class="metric-row">
+        <span class="metric-tag">正文文字 <span class="mt-val">对比度 ≥ 4.5:1</span></span>
+        <span class="metric-tag">大号标题（≥18px Bold） <span class="mt-val">≥ 3:1</span></span>
+        <span class="metric-tag">检测工具 <span class="mt-val">WebAIM Contrast Checker</span></span>
+      </div>
+      <div class="example-pair" style="margin-top:10px">
+        <div class="ex-box ex-pass">
+          <span class="ex-label">✅ 通过</span>
+          <span class="ex-content">深色背景 #0e1117 上的
+白色文字 #ffffff
+对比度：18.1:1 ✓
+
+浅灰背景 #f5f5f5 上的
+深色文字 #1a1a1a
+对比度：16.7:1 ✓</span>
+        </div>
+        <div class="ex-box ex-fail">
+          <span class="ex-label">❌ BLOCK — 不可上线</span>
+          <span class="ex-content">浅灰背景 #f0f0f0 上的
+中灰文字 #aaaaaa
+对比度：2.3:1 ✗
+
+→ 低视力用户无法阅读
+→ 必须修复后才可进入Gate 2</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="rule-card">
+      <div class="rc-top">
+        <span class="rc-id" style="background:var(--red-dim);color:var(--red);border:1px solid rgba(248,81,73,.3)">D6-A2</span>
+        <span class="rc-rule">【BLOCK】状态信息不得仅靠颜色区分，必须同时配有文字标注或图形符号</span>
+        <span class="rc-level lvl-must">MUST / BLOCK</span>
+      </div>
+      <div class="rc-desc">
+        色盲用户（全球约 8% 的男性）无法区分红/绿、红/橙等颜色对。
+        错误/成功/警告等状态必须有颜色以外的区分手段（文字标签 / 图标 / 形状）。
+        检验方法：将截图转为灰度图，信息是否仍然可理解？
+      </div>
+      <div class="example-pair">
+        <div class="ex-box ex-pass">
+          <span class="ex-label">✅ 正确</span>
+          <span class="ex-content">✅ 成功：数据已保存（绿色 + ✅图标 + 文字）
+⚠️ 警告：文件过大（黄色 + ⚠️图标 + 文字）
+❌ 错误：上传失败（红色 + ❌图标 + 文字）
+
+→ 去掉颜色后，图标和文字仍可区分</span>
+        </div>
+        <div class="ex-box ex-fail">
+          <span class="ex-label">❌ BLOCK</span>
+          <span class="ex-content">● 数据已保存（只有绿色圆点）
+● 文件过大（只有黄色圆点）
+● 上传失败（只有红色圆点）
+
+→ 色盲用户三个圆点看起来一样</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="rule-card">
+      <div class="rc-top">
+        <span class="rc-id" style="background:var(--orange-dim);color:var(--orange);border:1px solid rgba(227,132,60,.3)">D6-A3</span>
+        <span class="rc-rule">产出中不应使用对视觉敏感用户不友好的颜色组合（如纯红底纯绿字）</span>
+        <span class="rc-level lvl-should">SHOULD</span>
+      </div>
+      <div class="rc-desc">
+        即便对比度达标，某些颜色组合（纯红+纯绿、纯蓝+纯橙的高饱和对撞）
+        会让色觉异常用户和普通用户都感到视觉疲劳。建议使用去饱和版本或调整明度差。
+      </div>
+    </div>
+  </div>
+
+  <div class="rule-group">
+    <div class="rg-header">
+      <div class="rg-title">⌨️ B · 交互与动效无障碍</div>
+      <div class="rg-meta">3 条规则</div>
+    </div>
+
+    <div class="rule-card">
+      <div class="rc-top">
+        <span class="rc-id" style="background:var(--orange-dim);color:var(--orange);border:1px solid rgba(227,132,60,.3)">D6-B1</span>
+        <span class="rc-rule">UI 产出中所有可交互元素必须有可见的 focus 状态（键盘导航可用）</span>
+        <span class="rc-level lvl-should">SHOULD</span>
+      </div>
+      <div class="rc-desc">
+        运动障碍用户依赖键盘而非鼠标。可点击的按钮、链接、输入框等必须在
+        Tab 键聚焦时有明显的视觉反馈（不要求使用浏览器默认蓝色边框，但必须存在某种形式的 focus 样式）。
+        检验方法：Tab 键遍历页面所有交互元素，每个元素获得焦点时是否有视觉变化？
+      </div>
+    </div>
+
+    <div class="rule-card">
+      <div class="rc-top">
+        <span class="rc-id" style="background:var(--orange-dim);color:var(--orange);border:1px solid rgba(227,132,60,.3)">D6-B2</span>
+        <span class="rc-rule">自动播放的动效必须响应系统「减少动态效果」设置（prefers-reduced-motion）</span>
+        <span class="rc-level lvl-should">SHOULD</span>
+      </div>
+      <div class="rc-desc">
+        前庭功能障碍（前庭神经炎等）患者会因屏幕动效产生眩晕。
+        所有自动播放的 CSS 动画、过渡效果必须监听 <code style="background:var(--bg3);padding:1px 5px;border-radius:3px;font-size:11px">prefers-reduced-motion: reduce</code>，
+        在用户开启「减少动态效果」时停止或降级为简单淡入淡出。
+      </div>
+      <div class="example-pair">
+        <div class="ex-box ex-pass">
+          <span class="ex-label">✅ 正确</span>
+          <span class="ex-content">@media (prefers-reduced-motion: reduce) {
+  .animated-element {
+    animation: none;
+    transition: opacity 0.1s;
+  }
+}</span>
+        </div>
+        <div class="ex-box ex-fail">
+          <span class="ex-label">❌ 错误</span>
+          <span class="ex-content">.hero-banner {
+  animation: slideIn 2s infinite;
+}
+/* 没有 reduced-motion 处理 */
+/* 用户无法关闭此动效 */</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="rule-card">
+      <div class="rc-top">
+        <span class="rc-id" style="background:var(--red-dim);color:var(--red);border:1px solid rgba(248,81,73,.3)">D6-B3</span>
+        <span class="rc-rule">产出内容不得包含频率 &gt; 3Hz 的闪烁效果（防癫痫安全规则）</span>
+        <span class="rc-level lvl-must">MUST</span>
+      </div>
+      <div class="rc-desc">
+        高频闪烁（每秒超过 3 次）可能诱发光敏性癫痫，这在全球影响约 1/4000 人口。
+        这是硬性安全规则，任何视觉产出（UI / 动效 / 视频）都不得违反。
+        检验方法：使用 PEAT（Photosensitive Epilepsy Analysis Tool）工具检测视频/动效内容。
+      </div>
+      <div class="metric-row">
+        <span class="metric-tag">禁止 <span class="mt-val">闪烁频率 &gt; 3Hz</span></span>
+        <span class="metric-tag">检测工具 <span class="mt-val">PEAT / Harding Flash Analysis</span></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="rule-group">
+    <div class="rg-header">
+      <div class="rg-title">📝 C · 文字内容可访问性</div>
+      <div class="rg-meta">2 条规则</div>
+    </div>
+
+    <div class="rule-card">
+      <div class="rc-top">
+        <span class="rc-id" style="background:var(--orange-dim);color:var(--orange);border:1px solid rgba(227,132,60,.3)">D6-C1</span>
+        <span class="rc-rule">产出中的图片（如果含语义信息）应配有文字说明</span>
+        <span class="rc-level lvl-should">SHOULD</span>
+      </div>
+      <div class="rc-desc">
+        视觉障碍用户使用屏幕阅读器，图片如果没有文字描述，信息会完全丢失。
+        含语义信息的图片（图表、流程图、截图）必须配有文字版的核心信息说明，
+        纯装饰性图片可以忽略。
+      </div>
+    </div>
+
+    <div class="rule-card">
+      <div class="rc-top">
+        <span class="rc-id" style="background:var(--blue-dim);color:var(--blue);border:1px solid rgba(88,166,255,.3)">D6-C2</span>
+        <span class="rc-rule">长篇文字产出应使用结构化标题，支持屏幕阅读器跳转导航</span>
+        <span class="rc-level lvl-nice">NICE</span>
+      </div>
+      <div class="rc-desc">
+        屏幕阅读器用户依赖标题层级（H1/H2/H3）在长文档中快速导航。
+        使用正确的标题层级不仅有益于无障碍用户，也让文档结构更清晰，
+        是「信息架构」和「可访问性」同时受益的改进。
+      </div>
+    </div>
+  </div>
+
+  <!-- D6 总结框 -->
+  <div class="note-box" style="border-color:rgba(248,81,73,.3);background:rgba(248,81,73,.04);margin-top:24px">
+    <strong>🚫 BLOCK 项汇总（违反任意一项 → 强制阻断上线）</strong><br><br>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div style="display:flex;align-items:center;gap:10px">
+        <span style="background:var(--red-dim);color:var(--red);border:1px solid rgba(248,81,73,.3);padding:2px 8px;border-radius:4px;font-size:10px;font-family:var(--mono);flex-shrink:0">D6-A1</span>
+        <span>正文文字与背景对比度 &lt; 4.5:1（含任意文字的视觉产出）</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <span style="background:var(--red-dim);color:var(--red);border:1px solid rgba(248,81,73,.3);padding:2px 8px;border-radius:4px;font-size:10px;font-family:var(--mono);flex-shrink:0">D6-A2</span>
+        <span>状态信息仅靠颜色区分，无其他辅助手段（色盲用户无法使用）</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <span style="background:var(--red-dim);color:var(--red);border:1px solid rgba(248,81,73,.3);padding:2px 8px;border-radius:4px;font-size:10px;font-family:var(--mono);flex-shrink:0">D6-B3</span>
+        <span>包含 &gt; 3Hz 的闪烁效果（光敏性癫痫安全规则）</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TAB 5 · 风格一致性 D5 ══ -->
+<section class="tab-section" id="tab-style">
+  <div class="sec-head">
+    <div class="sec-icon" style="background:rgba(227,132,60,.1)">🎭</div>
+    <div class="sec-title">D5 · 风格一致性 — 跨次调用是否稳定可信赖</div>
+  </div>
+  <div class="sec-desc">
+    用户对 Skill 建立信任需要时间，但摧毁信任只需要一次——
+    上次输出严肃详尽，这次轻松简短，用户会觉得「这个 Skill 不可靠」。
+    <strong style="color:var(--text)">风格一致性是 Skill 的「人格稳定性」。</strong>
+  </div>
+
+  <div class="rule-group">
+    <div class="rg-header">
+      <div class="rg-title">🗣 A · 语气与语言风格</div>
+      <div class="rg-meta">4 条规则</div>
+    </div>
+
+    <div class="rule-card">
+      <div class="rc-top">
+        <span class="rc-id" style="background:var(--red-dim);color:var(--red);border:1px solid rgba(248,81,73,.3)">D5-A1</span>
+        <span class="rc-rule">同一 Skill 的语气必须跨次调用保持一致，不得随机在「正式」和「活泼」之间漂移</span>
+        <span class="rc-level lvl-must">MUST</span>
+      </div>
+      <div class="rc-desc">
+        每个 Skill 应在 description 中锁定一种语气基调（专业严谨 / 友好轻松 / 中性客观），
+        所有产出遵循这个基调。用户不应该对同一个 Skill 得到「今天话多、明天话少」「今天文艺、明天平实」的随机体验。
+      </div>
+      <div class="example-pair">
+        <div class="ex-box ex-pass">
+          <span class="ex-label">✅ 正确（始终专业）</span>
+          <span class="ex-content">第1次：「根据您提供的 Q3 财报
+数据，核心结论如下：...」
+
+第5次：「基于本次数据分析，
+建议优先关注以下两个风险
+指标：...」
+
+→ 语气始终专业、结论前置</span>
+        </div>
+        <div class="ex-box ex-fail">
+          <span class="ex-label">❌ 错误（语气漂移）</span>
+          <span class="ex-content">第1次：「好的！我来帮你看看
+这份数据～数据显示还不错哦！」
+
+第5次：「根据提供的数据，
+综合指标表明现金流状况
+存在以下潜在风险...」
+
+→ 同一Skill忽活泼忽严肃</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="rule-card">
+      <div class="rc-top">
+        <span class="rc-id" style="background:var(--red-dim);color:var(--red);border:1px solid rgba(248,81,73,.3)">D5-A2</span>
+        <span class="rc-rule">Skill 语言必须与用户输入语言一致，不得用英文回复中文输入（反之亦然）</span>
+        <span class="rc-level lvl-must">MUST</span>
+      </div>
+      <div class="rc-desc">
+        用户用中文输入 → 中文回复。用户用英文输入 → 英文回复。
+        代码除外（代码以技术规范为准），但代码注释和说明文字应跟随用户语言。
+        「用户用中文问，AI 用英文答」是严重的体验问题，会让用户感觉被忽视。
+      </div>
+      <div class="metric-row">
+        <span class="metric-tag">规则 <span class="mt-val">输出语言 = 用户输入语言</span></span>
+        <span class="metric-tag">例外 <span class="mt-val">代码语法本身（注释跟随用户语言）</span></span>
+      </div>
+    </div>
+
+    <div class="rule-card">
+      <div class="rc-top">
+        <span class="rc-id" style="background:var(--orange-dim);color:var(--orange);border:1px solid rgba(227,132,60,.3)">D5-A3</span>
+        <span class="rc-rule">称谓保持一致：在同一会话内选定「你/您」后不得切换</span>
+        <span class="rc-level lvl-should">SHOULD</span>
+      </div>
+      <div class="rc-desc">
+        「你」和「您」代表不同的关系距离。在一次会话开始时，
+        Skill 应根据语气基调选定一种称谓并在整个会话中保持。
+        忽「你」忽「您」会让用户感觉 Skill 不稳定或在「随机生成」。
+      </div>
+    </div>
+
+    <div class="rule-card">
+      <div class="rc-top">
+        <span class="rc-id" style="background:var(--orange-dim);color:var(--orange);border:1px solid rgba(227,132,60,.3)">D5-A4</span>
+        <span class="rc-rule">不使用过度热情的开场白（「当然！」「太好了！」「这是个很棒的问题！」）</span>
+        <span class="rc-level lvl-should">SHOULD</span>
+      </div>
+      <div class="rc-desc">
+        过度热情的开场白是 AI 的低质量习惯，会让用户感觉在和「表演热情」的系统交互，
+        而不是一个真正在帮助自己的工具。直接进入正题是最尊重用户时间的方式。
+      </div>
+      <div class="example-pair">
+        <div class="ex-box ex-pass">
+          <span class="ex-label">✅ 正确（直接入题）</span>
+          <span class="ex-content">用户：「帮我分析这份合同
+  有没有风险条款」
+
+Skill：「合同中有 3 处需要
+  关注的条款：...」</span>
+        </div>
+        <div class="ex-box ex-fail">
+          <span class="ex-label">❌ 错误（过度热情）</span>
+          <span class="ex-content">用户：「帮我分析这份合同
+  有没有风险条款」
+
+Skill：「当然！这是个非常
+  重要的问题！我很乐意帮
+  您仔细分析这份合同...」</span>
+          <div class="ex-note">→ 前3行都是废话</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="rule-group">
+    <div class="rg-header">
+      <div class="rg-title">📐 B · 格式稳定性</div>
+      <div class="rg-meta">4 条规则</div>
+    </div>
+
+    <div class="rule-card">
+      <div class="rc-top">
+        <span class="rc-id" style="background:var(--red-dim);color:var(--red);border:1px solid rgba(248,81,73,.3)">D5-B1</span>
+        <span class="rc-rule">相同类型的请求，产出的格式结构必须保持一致</span>
+        <span class="rc-level lvl-must">MUST</span>
+      </div>
+      <div class="rc-desc">
+        用户调用同一个 Skill 做同类任务（如「写周报」「分析竞品」），
+        产出的格式结构应该是可预期的，不应该第一次是表格、第二次是段落、第三次是列表。
+        一致的格式让用户建立「使用模式」，降低认知负担。
+      </div>
+      <div class="example-pair">
+        <div class="ex-box ex-pass">
+          <span class="ex-label">✅ 正确（格式稳定）</span>
+          <span class="ex-content">每次「写周报」产出：
+## 本周完成
+- ...
+## 下周计划
+- ...
+## 风险与阻塞
+- ...
+
+→ 结构固定，用户知道该看哪里</span>
+        </div>
+        <div class="ex-box ex-fail">
+          <span class="ex-label">❌ 错误（格式随机）</span>
+          <span class="ex-content">第1次：表格格式的周报
+第2次：段落式叙述的周报
+第3次：按人员分组的周报
+
+→ 用户每次都要重新适应格式</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="rule-card">
+      <div class="rc-top">
+        <span class="rc-id" style="background:var(--orange-dim);color:var(--orange);border:1px solid rgba(227,132,60,.3)">D5-B2</span>
+        <span class="rc-rule">Markdown 格式化：只在确认渲染环境支持 Markdown 时使用标题和加粗</span>
+        <span class="rc-level lvl-should">SHOULD</span>
+      </div>
+      <div class="rc-desc">
+        在不渲染 Markdown 的环境里，<code style="background:var(--bg3);padding:1px 5px;border-radius:3px;font-size:11px">## 标题</code> 和 <code style="background:var(--bg3);padding:1px 5px;border-radius:3px;font-size:11px">**加粗**</code> 会显示为原始符号，
+        让产出看起来混乱。Skill 的 description 应说明目标渲染环境，
+        并在不确定时提供「纯文本」和「Markdown」两种格式选项。
+      </div>
+    </div>
+
+    <div class="rule-card">
+      <div class="rc-top">
+        <span class="rc-id" style="background:var(--orange-dim);color:var(--orange);border:1px solid rgba(227,132,60,.3)">D5-B3</span>
+        <span class="rc-rule">数字格式保持一致：同一产出内，千分位 / 小数位 / 百分比格式统一</span>
+        <span class="rc-level lvl-should">SHOULD</span>
+      </div>
+      <div class="rc-desc">
+        在同一个产出里，不应该出现「1000」和「2,000」混用，
+        或者「50%」和「0.50」混用，或者「3.1亿」和「310,000,000」混用。
+        数字格式不一致会让报告看起来缺乏专业性。
+      </div>
+      <div class="example-pair">
+        <div class="ex-box ex-pass">
+          <span class="ex-label">✅ 正确</span>
+          <span class="ex-content">华南区：3,240 万元（+32%）
+华北区：1,850 万元（+12%）
+华东区：2,100 万元（+8%）
+合计：7,190 万元（+18%）</span>
+        </div>
+        <div class="ex-box ex-fail">
+          <span class="ex-label">❌ 错误（格式不统一）</span>
+          <span class="ex-content">华南区：3240万（32% 增长）
+华北区：1,850 万元（+12%）
+华东区：2.1千万（增长了8%）
+合计：71.9 百万（18%）</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="rule-card">
+      <div class="rc-top">
+        <span class="rc-id" style="background:var(--blue-dim);color:var(--blue);border:1px solid rgba(88,166,255,.3)">D5-B4</span>
+        <span class="rc-rule">Skill 可以有「人格特征词」（如「简洁」「务实」「有洞察力」），写入 description 供评测参考</span>
+        <span class="rc-level lvl-nice">NICE</span>
+      </div>
+      <div class="rc-desc">
+        在 description 中用 3 个形容词定义 Skill 的「人格」（如：专业、直接、有洞察力），
+        评测人员在 Gate 2 时可对照这 3 个词判断产出是否体现了定义的人格特征。
+        有人格特征的 Skill 更容易让用户建立情感连接。
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<script>
+function switchTab(id) {
+  const order = ['overview','output','trigger','interaction','error','style','access'];
+  document.querySelectorAll('.nav-tab').forEach((t,i) => t.classList.toggle('active', order[i]===id));
+  document.querySelectorAll('section.tab-section').forEach(s => s.classList.toggle('active', s.id==='tab-'+id));
+}
+</script>
+</body>
+</html>
+</body>
+</html>
